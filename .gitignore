@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Captured participant data and generated datasets
+data/
+datasets/
+captures/
+*.h264
+*.mp4
+*.avi
+*.mov
+
+# Generated models and experiment artifacts
+models/
+artifacts/
+runs/
+checkpoints/
+*.tflite
+*.onnx
+*.keras
+*.h5
+*.pt
+*.pth
+
+# Local diagnostics
+pi-diagnostics.txt
+camera-test-*.h264
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

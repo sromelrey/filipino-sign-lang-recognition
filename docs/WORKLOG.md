@@ -1,0 +1,246 @@
+# Development Worklog
+
+> Chronological, append-only memory for LLM sessions. Do not store secrets or
+> participant-identifying information here.
+
+## Entry format
+
+Each material session should append an entry containing:
+
+- Date/time in Asia/Manila
+- Objective
+- Work completed
+- Commands given to the user, when applicable
+- Evidence or verification
+- Decisions made
+- Blockers or unresolved questions
+- Exact next action
+
+---
+
+## 2026-12-01 - Project memory initialized
+
+### Objective
+
+Create persistent plan and activity records so future LLM sessions can recover
+the project state without relying on chat history.
+
+### Work completed
+
+- Added repository-level agent instructions in `AGENTS.md`.
+- Added the current source of truth in `docs/PROJECT_MEMORY.md`.
+- Added this append-only development worklog.
+- Recorded the eight-phase development plan and the assistant/user working
+  agreement.
+
+### Evidence
+
+- The repository was inspected before creation and contained only `.git`.
+- No implementation or hardware validation existed at initialization.
+
+### Decisions
+
+- Phase 0 is the only active phase.
+- FSL, 10 isolated signs, offline inference, and 720p30 capture are provisional
+  assumptions, not confirmed requirements.
+- A phase is complete only when its exit evidence is recorded.
+
+### Commands given to the user
+
+None in this entry.
+
+### Unresolved
+
+- Raspberry Pi and camera hardware are unknown.
+- Operating system details are unknown.
+- Target language and initial vocabulary are unconfirmed.
+- Training computer availability is unknown.
+
+### Next action
+
+Ask the user for the Phase 0 hardware and scope answers, then update
+`PROJECT_MEMORY.md` before beginning camera diagnostics.
+
+---
+
+## 2026-12-01 - Phase 0 diagnostic prepared
+
+### Objective
+
+Start development by making Raspberry Pi hardware and software discovery
+repeatable and safe.
+
+### Work completed
+
+- Added the initial repository README and data-safety guidance.
+- Added `.gitignore` rules for credentials, participant recordings, datasets,
+  model artifacts, and local diagnostic output.
+- Added `scripts/pi_diagnostics.sh`, a read-only environment report.
+- Updated project memory with the new next action.
+
+### Evidence
+
+- The repository had no remote configured when the diagnostic was prepared.
+- The script does not install packages or change device configuration.
+- `git diff --check` passed after file creation.
+- Bash was not available in the Windows development environment, so the final
+  `bash -n` syntax check will run on the Raspberry Pi before execution.
+
+### Decisions
+
+- Hardware detection will precede package installation and camera application
+  development.
+- The diagnostic omits IP addresses, MAC addresses, device serial numbers,
+  credentials, and user files.
+
+### Commands to run on the Raspberry Pi
+
+```bash
+cd ~/ucthesis
+chmod +x scripts/pi_diagnostics.sh
+./scripts/pi_diagnostics.sh | tee pi-diagnostics.txt
+```
+
+### Unresolved
+
+- The repository still needs to be transferred to the Raspberry Pi.
+- Hardware and operating-system results have not yet been received.
+- The target sign language, vocabulary, and training computer remain
+  unconfirmed.
+
+### Next action
+
+Transfer the repository to the Raspberry Pi, run `bash -n` and then the
+diagnostic, and return its complete output.
+
+---
+
+## 2026-12-01 - Raspberry Pi SSH identity confirmed
+
+### Objective
+
+Identify the Raspberry Pi SSH destination needed to transfer and test the
+project.
+
+### Evidence received from the user
+
+- `whoami` returned `signuser`.
+- `hostname` returned `signpi`.
+- The shell prompt showed a successful interactive SSH session.
+
+### Decisions
+
+- Use `signuser@signpi.local` as the expected local-network SSH target.
+- Transfer the Windows repository to `~/UCTHESIS` on the Pi for the initial
+  diagnostic. No password or key is recorded.
+
+### Next action
+
+Exit the SSH session, copy the repository with `scp`, reconnect, run the Bash
+syntax check, and execute the diagnostic.
+
+### Transfer troubleshooting update
+
+- The user's PowerShell session reported `scp` as an unrecognized command.
+- Inspection confirmed `C:\Windows\System32\OpenSSH\scp.exe` exists; Git for
+  Windows also provides `C:\Program Files\Git\usr\bin\scp.exe`.
+- Use the explicit Windows OpenSSH executable path, because the user's current
+  `PATH` does not expose `scp` by command name.
+
+### Transfer result
+
+- The Pi resolved as `signpi.local` at the same address already represented in
+  the user's SSH known-hosts file.
+- The first password attempt was rejected; the next attempt authenticated.
+- SCP reported successful transfer of the repository metadata, memory files,
+  README, and ignore file.
+- The pasted output ended on `pi_diagnostics.sh` before showing its completion
+  percentage, so the script must be verified on the Pi before execution.
+
+---
+
+## 2026-12-01 - Pi diagnostic completed
+
+### Objective
+
+Confirm the Raspberry Pi hardware, OS, camera, and installed vision stack.
+
+### Evidence received from the user
+
+- `bash -n scripts/pi_diagnostics.sh` passed.
+- Board: Raspberry Pi Zero W Rev 1.1, ARMv6, one core, 426 MiB usable RAM.
+- OS: Raspbian 13 trixie with Linux 6.18.60+rpt-rpi-v6.
+- IMX219 camera was detected by rpicam-apps with supported capture modes.
+- Picamera2 0.3.39, rpicam-apps 1.15.0, and NumPy 2.2.4 are installed.
+- OpenCV, MediaPipe, and TFLite Runtime are not installed.
+- Approximately 51 GiB storage was free; temperature was 37.9 C; no
+  throttling was reported.
+- No PCIe AI accelerator was detected.
+
+### Decisions
+
+- Use the Pi Zero W as the initial camera and capture endpoint.
+- Run landmark extraction and model training on the Windows computer.
+- Treat live inference on the Pi Zero W as a constrained feasibility target;
+  a very small model or newer Pi may be required.
+- Phase 1 is now in progress because the camera is detected but a recorded clip
+  has not yet been inspected.
+
+### Work completed
+
+- Added `scripts/camera_smoke_test.sh` for a headless 10-second 720p30 H.264
+  recording.
+- Updated project memory with confirmed hardware and architecture decisions.
+
+### User-command note
+
+The user entered a PowerShell `$env:Path` command inside the Pi's Bash shell,
+which produced `-bash: :Path: command not found`. This was harmless and did not
+change the Pi.
+
+### Next action
+
+Run the 720p30 smoke test, confirm the output file is non-empty, transfer it to
+Windows, and visually inspect framing and image quality.
+
+### Camera smoke-test result
+
+- `camera-test-720p30.h264` transferred successfully from the Pi to Windows.
+- File size: 11,951,304 bytes (approximately 11.4 MiB).
+- VLC decoded the raw H.264 stream successfully and extracted frames 1, 76,
+  and 151 at 1280x720.
+- The camera and encoding pipeline therefore work at the requested resolution.
+- The quality gate failed: frames were severely underlit, visibly noisy, and
+  had a strong green cast.
+- Framing failed: the hand was very close to the camera, was partially cropped,
+  and the head, shoulders, torso, elbows, and second-hand signing area were not
+  visible.
+
+### Camera-test decision
+
+Phase 1 remains in progress. Repeat the same recording with bright, even front
+lighting, a stable camera, a plain background, and full upper-body framing.
+
+---
+
+## 2026-12-01 - Progress checkpoint and pause
+
+### Reason
+
+The user asked to save progress and perform the second camera test later.
+
+### Saved state
+
+- Raspberry Pi diagnostics are complete.
+- The Pi Zero W and IMX219 camera are detected and functional.
+- The first 720p30 recording transferred and decoded successfully.
+- The first recording failed only the lighting and framing quality gate.
+- Phase 1 remains incomplete and is paused pending a second recording.
+
+### Exact resume point
+
+Record `camera-test-720p30-v2.h264` with bright front lighting, a stable camera,
+a plain background, and full upper-body/two-hand framing. Transfer the file to
+the Windows repository and inspect representative frames before changing the
+Phase 1 status.
+

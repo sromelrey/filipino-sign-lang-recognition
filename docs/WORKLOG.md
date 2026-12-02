@@ -294,3 +294,35 @@ cores/16 logical processors, 15.7 GiB RAM, Intel Iris Xe graphics, and an NVIDIA
 GeForce RTX 3050 Laptop GPU with approximately 4 GiB dedicated VRAM. This is
 suitable for the planned landmark extraction and baseline model training.
 
+---
+
+## 2026-12-02 - Recognition-to-speech scope added
+
+### User decisions
+
+- Target language: Filipino Sign Language.
+- Evaluation must include unseen signers.
+- No Raspberry Pi upgrade is planned.
+- Desired final behavior: recognize a sign, convert it to displayed text, and
+  read the text aloud.
+
+### Architecture decision
+
+The Pi Zero W remains the camera endpoint. The Windows computer performs
+feature extraction, inference, text display, and baseline offline TTS. This
+keeps the end-to-end system feasible without replacing the Pi. Continuous FSL
+sentence translation is outside the initial isolated-sign MVP.
+
+### Proposed vocabulary
+
+`HELLO`, `THANK-YOU`, `YES`, `NO`, `HELP`, `EAT`, `DRINK/WATER`, `TOILET`,
+`GOOD`, and `BAD`.
+
+The list remains provisional until the user confirms it and the selected FSL
+variants are validated using a Deaf-produced reference or qualified FSL signer.
+
+### Open output decisions
+
+- English, Filipino, or bilingual text/speech
+- Windows audio output or Pi-connected audio
+

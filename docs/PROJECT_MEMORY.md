@@ -7,13 +7,13 @@ Last updated: 2026-12-01 (Asia/Manila)
 
 ## Current objective
 
-Develop a Raspberry Pi system that captures sign-language performances, builds
-a labeled dataset, trains a recognition model, and performs live offline
-recognition through a camera.
+Develop a system in which a Raspberry Pi captures FSL performances, a Windows
+application recognizes isolated signs, displays the recognized text, and reads
+that text aloud using offline text-to-speech.
 
 Phase 1 camera validation was completed on **2026-12-02**. The immediate
-objective is to resolve the remaining Phase 0 scope questions before building
-the Phase 2 capture application.
+objective is to validate the proposed initial FSL vocabulary and text/speech
+output choices before building the Phase 2 capture application.
 
 ## Working agreement
 
@@ -48,30 +48,50 @@ the Phase 2 capture application.
   processors), 15.7 GiB RAM, Intel Iris Xe, and NVIDIA GeForce RTX 3050 Laptop
   GPU with approximately 4 GiB dedicated VRAM
 
-## Provisional MVP
+## MVP scope
 
-Status: **Unconfirmed**
+Status: **Partially confirmed; vocabulary and output language pending**
 
-- Target language: Filipino Sign Language (FSL)
-- Vocabulary: 10 isolated signs
+- Target language: Filipino Sign Language (FSL), confirmed 2026-12-02
+- Vocabulary: 10 isolated signs; proposed list below requires validation
 - Input: short RGB video clips from a Raspberry Pi camera or USB webcam
-- Operation: offline on the Raspberry Pi
-- Output: predicted sign, confidence score, and a no-sign/uncertain state
+- Operation: offline over the local network; no cloud dependency
+- Output: recognized text, confidence score, no-sign/uncertain state, and
+  offline text-to-speech
 - Recognition unit: one isolated sign at a time, not continuous sentences
 - Initial capture target: 1280 x 720 at 30 FPS
+- Evaluation must include previously unseen signers
+- No Raspberry Pi upgrade is planned
 
-These are planning assumptions only. The user must confirm or replace them.
+### Proposed initial gloss vocabulary
+
+1. HELLO
+2. THANK-YOU
+3. YES
+4. NO
+5. HELP
+6. EAT
+7. DRINK/WATER
+8. TOILET
+9. GOOD
+10. BAD
+
+These labels are semantic glosses, not claims that FSL maps word-for-word to
+English. Before recording the dataset, each selected sign and regional variant
+must be validated with a Deaf-produced FSL reference or qualified FSL signer.
 
 ## Planned architecture
 
-1. Camera input through Picamera2 for a CSI camera or OpenCV/V4L2 for USB.
-2. Labeled video and JSON metadata written by a capture application.
-3. Hand landmarks, plus pose landmarks when body-relative motion requires them.
-4. Fixed-length temporal feature sequences for dynamic signs.
-5. Landmark extraction and model training on the Windows development computer;
-   the Pi Zero W does not have enough compute or memory for that workload.
-6. The Pi Zero W acts as the capture endpoint. Live on-device inference remains
-   an evaluation item and will require a very small model or newer Pi hardware.
+1. The Pi Zero W and IMX219 camera capture labeled training clips and later
+   provide frames or short sequences over the local network.
+2. The capture application writes video plus anonymous JSON metadata.
+3. The Windows computer extracts hand, pose, and necessary face/non-manual
+   features and trains a temporal classifier.
+4. The Windows application performs live inference, rejects uncertain input,
+   displays recognized text, and sends it to an offline TTS engine.
+5. The Pi remains the camera endpoint because no hardware upgrade is planned.
+6. Optional later work can send the recognized label back to the Pi for speech
+   if suitable audio hardware is attached, but Windows speech is the baseline.
 
 Architecture status: **Provisional until hardware and sign set are confirmed.**
 
@@ -85,7 +105,7 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 | 3. Pilot dataset | Collect balanced recordings from multiple consenting signers | Not started | Dataset audit passes and signer groups are documented anonymously |
 | 4. Preprocessing | Produce quality-checked temporal landmark sequences | Not started | Processing report and model-ready dataset manifest |
 | 5. Model baseline | Train and evaluate without signer leakage | Not started | Reproducible metrics, confusion matrix, and exported model |
-| 6. Live recognition | Run stable predictions on the Raspberry Pi | Not started | Measured FPS, latency, and live test results |
+| 6. Live recognition and output | Run stable Windows predictions from Pi camera input, then display and speak text | Not started | Measured FPS/latency plus verified text and speech output |
 | 7. Formal evaluation | Evaluate accuracy and robustness for the thesis | Not started | Final experiment tables and failure analysis |
 | 8. Packaging | Make installation and demonstration reproducible | Not started | Clean-install test and complete demo procedure |
 
@@ -154,8 +174,8 @@ edge model.
 
 ### Phase 6: Live recognition
 
-Goal: integrate the camera, preprocessing, temporal smoothing, confidence
-thresholding, and model inference on the Raspberry Pi.
+Goal: integrate Pi camera input with Windows preprocessing, temporal smoothing,
+confidence thresholding, model inference, text display, and offline TTS.
 
 Provisional performance target: at least 10 processed FPS and less than 250 ms
 prediction latency.
@@ -193,16 +213,16 @@ instructions succeed from a clean environment.
 
 ## Open questions
 
-1. Is the target language FSL? If not, which language?
-2. What are the initial 10 signs?
-3. Are the selected signs static, dynamic, or mixed?
-4. Must the final system recognize signers who were not in the training set?
-5. Is upgrading to a Pi 4 or Pi 5 possible if live inference is not practical
-   on the Pi Zero W?
+1. Confirm or replace the proposed ten sign glosses.
+2. Which Deaf-produced FSL reference or qualified signer will validate the
+   chosen variants before participant recording?
+3. Should displayed/spoken output use English, Filipino, or both?
+4. Should speech play from the Windows computer, or is Pi-connected audio a
+   requirement?
 
 ## Next action
 
-Confirm the target sign language, initial sign vocabulary, static/dynamic mix,
-unseen-signer requirement, and whether a future Pi upgrade is possible. Then
-close Phase 0 and implement the Phase 2 labeled capture application.
+Confirm or replace the proposed vocabulary and choose the text/speech language
+and playback device. Record the FSL validation source. Then close Phase 0 and
+implement the Phase 2 labeled capture application.
 

@@ -11,8 +11,9 @@ Develop a Raspberry Pi system that captures sign-language performances, builds
 a labeled dataset, trains a recognition model, and performs live offline
 recognition through a camera.
 
-Work resumed on **2026-12-02**. The immediate objective is the second Phase 1
-camera quality test. Phase 0 scope questions also remain open.
+Phase 1 camera validation was completed on **2026-12-02**. The immediate
+objective is to resolve the remaining Phase 0 scope questions before building
+the Phase 2 capture application.
 
 ## Working agreement
 
@@ -76,7 +77,7 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 | Phase | Goal | Status | Exit evidence |
 |---|---|---|---|
 | 0. Scope and hardware | Confirm equipment, language, sign set, and success criteria | In progress | All open Phase 0 questions answered |
-| 1. Camera validation | Reliably preview and record usable video | In progress - retest pending | A playable 10-second recording and reported camera settings |
+| 1. Camera validation | Reliably preview and record usable video | Complete | Second 10-second 720p30 clip decoded; hands and upper body visible |
 | 2. Capture application | Save labeled clips and metadata without overwriting data | Not started | At least 20 successful test clips across restart |
 | 3. Pilot dataset | Collect balanced recordings from multiple consenting signers | Not started | Dataset audit passes and signer groups are documented anonymously |
 | 4. Preprocessing | Produce quality-checked temporal landmark sequences | Not started | Processing report and model-ready dataset manifest |
@@ -183,6 +184,9 @@ instructions succeed from a clean environment.
 - Record rejected or retaken samples without silently replacing history.
 - Track lighting, background, distance, handedness, and session where practical.
 - Report signer-independent results; do not rely only on frame-level accuracy.
+- Use bright, even front lighting and neutral, non-fluorescent clothing during
+  collection. The validated camera becomes noisy and green-tinted in low light,
+  and bright fluorescent clothing can bias exposure away from the hands.
 
 ## Open questions
 
@@ -196,11 +200,8 @@ instructions succeed from a clean environment.
 
 ## Next action
 
-When the user resumes, repeat the 10-second 1280x720 at 30 FPS camera smoke test
-in bright, even front
-lighting with the camera fixed far enough away to show the signer's head,
-shoulders, torso, elbows, and both hands throughout the signing area. Transfer
-the second clip to Windows for inspection. The first clip proved capture works
-but failed the image-quality and framing gate. In parallel, collect the
-remaining Phase 0 scope answers.
+Confirm the target sign language, initial sign vocabulary, static/dynamic mix,
+Windows training-computer specifications, unseen-signer requirement, and
+whether a future Pi upgrade is possible. Then close Phase 0 and implement the
+Phase 2 labeled capture application.
 

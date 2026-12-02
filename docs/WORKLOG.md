@@ -258,3 +258,32 @@ Power on the Pi, connect from Windows PowerShell, record the second 720p30 test
 with corrected lighting and full upper-body framing, transfer it to Windows,
 and inspect it before deciding whether Phase 1 passes.
 
+---
+
+## 2026-12-02 - Phase 1 camera validation completed
+
+### Evidence
+
+- `camera-test-720p30-v2.h264` transferred successfully to Windows.
+- File size: 11,964,230 bytes.
+- VLC decoded the clip without error and extracted representative frames 1,
+  51, 101, and 151 at 1280x720.
+- The signer, upper torso, face, and both hands were visible throughout the
+  inspected frames.
+- The hands remained within the frame and individual finger shapes were
+  distinguishable.
+
+### Quality observations
+
+- Brightness and framing improved enough to pass the hardware validation gate.
+- Low-light noise, a green color cast, motion ghosting, and some compression
+  artifacts remain visible.
+- The fluorescent shirt is much brighter than the hands and can bias automatic
+  exposure. Dataset capture should use more front light and neutral clothing.
+
+### Decision
+
+Phase 1 is complete. Camera capture at the requested 1280x720 and nominal
+30 FPS setting is operational. The next gate is completion of the remaining
+Phase 0 scope decisions before Phase 2 development begins.
+

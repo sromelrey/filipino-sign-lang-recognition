@@ -24,6 +24,22 @@ local machine.
 The diagnostic is read-only. It does not install packages, change Raspberry Pi
 settings, access recordings, or expose passwords and keys.
 
+## Phase 2 labeled capture
+
+After the diagnostic and camera smoke test have passed, run the first two-clip
+capture test on the Pi:
+
+```bash
+cd ~/UCTHESIS
+python3 scripts/capture_dataset.py \
+  --signer-id signer_001 \
+  --session-id session_001 \
+  --count 2
+```
+
+Choose a sign from the menu, enter its repetition number, perform it during the
+recording, and accept or reject the clip. Return the complete terminal output.
+
 ## Data safety
 
 Captured videos, participant data, generated datasets, trained models, and

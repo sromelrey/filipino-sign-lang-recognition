@@ -1,0 +1,28 @@
+# Raspberry Pi scripts
+
+## Labeled capture
+
+Run this on the Pi from the repository root:
+
+```bash
+cd ~/UCTHESIS
+python3 scripts/capture_dataset.py \
+  --signer-id signer_001 \
+  --session-id session_001 \
+  --count 2
+```
+
+The first test records two four-second clips. Choose a label, enter the
+repetition number, wait for the countdown, and perform the sign. Accept or
+reject each clip. Press `q` at the label prompt or `Ctrl+C` between recordings
+to stop without deleting existing data.
+
+Output is stored under `data/raw/`, which is excluded from Git:
+
+```text
+data/raw/signer_001/session_001/HELLO/clip_001.h264
+data/raw/signer_001/session_001/HELLO/clip_001.json
+```
+
+Use anonymous signer IDs only. Do not use participant names.
+

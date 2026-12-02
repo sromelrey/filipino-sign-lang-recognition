@@ -389,3 +389,38 @@ resume, while keeping it aligned with the verified work.
 
 Implement the Phase 2 labeled capture application and its metadata format.
 
+---
+
+## 2026-12-02 - Phase 2 capture application created
+
+### Objective
+
+Create the first restart-safe labeled capture workflow on the Raspberry Pi.
+
+### Work completed
+
+- Added `scripts/capture_dataset.py`.
+- Added `scripts/README.md` with the first two-clip test procedure.
+- Added an interactive label menu for the ten approved classes.
+- Added anonymous signer/session IDs, countdown, fixed 1280x720/30 FPS capture,
+  unique clip numbering, acceptance/rejection status, and JSON metadata.
+- Updated the root README, project memory, and this worklog.
+
+### Safety and data behavior
+
+- Captures are stored under `data/raw/`, excluded from Git.
+- Existing clips are not overwritten; the next available clip number is used.
+- `Ctrl+C` preserves completed clips and metadata.
+- The script rejects empty/missing output files.
+- The script does not store participant names or credentials.
+
+### Verification
+
+- `git diff --check` passed.
+- The first Pi execution is pending; Python syntax and camera behavior must be
+  verified on the Pi.
+
+### Next action
+
+Transfer the updated repository to the Pi and run the two-clip capture test.
+

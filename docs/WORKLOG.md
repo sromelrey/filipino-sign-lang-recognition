@@ -244,3 +244,17 @@ a plain background, and full upper-body/two-hand framing. Transfer the file to
 the Windows repository and inspect representative frames before changing the
 Phase 1 status.
 
+---
+
+## 2026-12-02 - Phase 1 resumed
+
+### Objective
+
+Resume camera validation at the saved checkpoint.
+
+### Planned action
+
+Power on the Pi, connect from Windows PowerShell, record the second 720p30 test
+with corrected lighting and full upper-body framing, transfer it to Windows,
+and inspect it before deciding whether Phase 1 passes.
+

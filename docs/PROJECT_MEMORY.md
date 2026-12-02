@@ -11,8 +11,8 @@ Develop a Raspberry Pi system that captures sign-language performances, builds
 a labeled dataset, trains a recognition model, and performs live offline
 recognition through a camera.
 
-Work is **paused at the user's request on 2026-12-01**. The resume point is the
-second Phase 1 camera quality test. Phase 0 scope questions also remain open.
+Work resumed on **2026-12-02**. The immediate objective is the second Phase 1
+camera quality test. Phase 0 scope questions also remain open.
 
 ## Working agreement
 
@@ -76,7 +76,7 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 | Phase | Goal | Status | Exit evidence |
 |---|---|---|---|
 | 0. Scope and hardware | Confirm equipment, language, sign set, and success criteria | In progress | All open Phase 0 questions answered |
-| 1. Camera validation | Reliably preview and record usable video | Paused - retest pending | A playable 10-second recording and reported camera settings |
+| 1. Camera validation | Reliably preview and record usable video | In progress - retest pending | A playable 10-second recording and reported camera settings |
 | 2. Capture application | Save labeled clips and metadata without overwriting data | Not started | At least 20 successful test clips across restart |
 | 3. Pilot dataset | Collect balanced recordings from multiple consenting signers | Not started | Dataset audit passes and signer groups are documented anonymously |
 | 4. Preprocessing | Produce quality-checked temporal landmark sequences | Not started | Processing report and model-ready dataset manifest |

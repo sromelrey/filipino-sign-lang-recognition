@@ -360,3 +360,32 @@ Phase 0 is complete for application development. Identification of a qualified
 human or Deaf-led validation source is moved to the Phase 3 participant-data
 collection gate and does not block building the capture application.
 
+---
+
+## 2026-12-02 - Runbook simplified
+
+### Objective
+
+Make the development runbook easier for the user and future LLM sessions to
+resume, while keeping it aligned with the verified work.
+
+### Work completed
+
+- Replaced the long linear runbook with collapsible accordion sections.
+- Removed stale SFTP/image-transfer checkpoints that no longer represent the
+  active project state.
+- Marked Phase 0 and Phase 1 complete.
+- Marked Phase 2 labeled capture application as the current phase.
+- Added the approved FSL vocabulary, bilingual output, Windows TTS baseline,
+  and optional Pi Bluetooth-audio note.
+- Added short connection, transfer, resume, and safety instructions.
+
+### Evidence
+
+- `git diff --check` passed.
+- The runbook now reflects the latest `PROJECT_MEMORY.md` and worklog decisions.
+
+### Next action
+
+Implement the Phase 2 labeled capture application and its metadata format.
+

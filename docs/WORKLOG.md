@@ -326,3 +326,37 @@ variants are validated using a Deaf-produced reference or qualified FSL signer.
 - English, Filipino, or bilingual text/speech
 - Windows audio output or Pi-connected audio
 
+### Follow-up decisions
+
+- The user approved the ten-class vocabulary.
+- Output will support both English and Filipino.
+- Windows audio is the initial speech device.
+- A Pi-connected Bluetooth speaker is a desired optional extension.
+- Default speech will play Filipino then English, with selectable single-language
+  and speech-off modes.
+- The ambiguous `DRINK/WATER` class was narrowed to `WATER` so a model class
+  has one intended semantic output.
+
+### FSL validation clarification
+
+An FSL validator checks that the recorded handshape, orientation, movement,
+location, non-manual markers, and community/regional variant are valid FSL.
+The validator may be a qualified Deaf FSL signer, teacher, interpreter, or
+Deaf-led organization. The Benilde FSL Signbank is the initial documentary
+reference, but human/community validation remains required before the dataset
+is treated as linguistically final.
+
+### Bluetooth-audio decision
+
+Raspberry Pi documentation confirms that Bluetooth-equipped Pi models support
+Bluetooth audio. Windows remains the baseline TTS endpoint. A later option may
+send recognized text to the Pi, synthesize it with a lightweight engine, and
+play it through a paired Bluetooth speaker; this requires separate bilingual
+voice-quality testing and is not a Phase 2 blocker.
+
+### Phase decision
+
+Phase 0 is complete for application development. Identification of a qualified
+human or Deaf-led validation source is moved to the Phase 3 participant-data
+collection gate and does not block building the capture application.
+

@@ -11,9 +11,8 @@ Develop a system in which a Raspberry Pi captures FSL performances, a Windows
 application recognizes isolated signs, displays the recognized text, and reads
 that text aloud using offline text-to-speech.
 
-Phase 1 camera validation was completed on **2026-12-02**. The immediate
-objective is to validate the proposed initial FSL vocabulary and text/speech
-output choices before building the Phase 2 capture application.
+Phases 0 and 1 were completed on **2026-12-02**. The immediate objective is to
+build the Phase 2 labeled capture application.
 
 ## Working agreement
 
@@ -50,35 +49,42 @@ output choices before building the Phase 2 capture application.
 
 ## MVP scope
 
-Status: **Partially confirmed; vocabulary and output language pending**
+Status: **Confirmed for application development; human FSL validation remains
+a dataset-collection prerequisite**
 
 - Target language: Filipino Sign Language (FSL), confirmed 2026-12-02
-- Vocabulary: 10 isolated signs; proposed list below requires validation
+- Vocabulary: 10 isolated signs, approved by the user on 2026-12-02
 - Input: short RGB video clips from a Raspberry Pi camera or USB webcam
 - Operation: offline over the local network; no cloud dependency
-- Output: recognized text, confidence score, no-sign/uncertain state, and
-  offline text-to-speech
+- Output: bilingual English/Filipino text, confidence score,
+  no-sign/uncertain state, and offline bilingual text-to-speech
+- Default speech behavior: speak Filipino then English; the application will
+  also provide Filipino-only, English-only, and speech-off modes
 - Recognition unit: one isolated sign at a time, not continuous sentences
 - Initial capture target: 1280 x 720 at 30 FPS
 - Evaluation must include previously unseen signers
 - No Raspberry Pi upgrade is planned
 
-### Proposed initial gloss vocabulary
+### Approved initial gloss vocabulary and output mapping
 
-1. HELLO
-2. THANK-YOU
-3. YES
-4. NO
-5. HELP
-6. EAT
-7. DRINK/WATER
-8. TOILET
-9. GOOD
-10. BAD
+| Model gloss | English output | Filipino output |
+|---|---|---|
+| HELLO | Hello | Kumusta |
+| THANK-YOU | Thank you | Salamat |
+| YES | Yes | Oo |
+| NO | No | Hindi |
+| HELP | Help | Tulong |
+| EAT | Eat | Kain |
+| WATER | Water | Tubig |
+| TOILET | Toilet | Banyo |
+| GOOD | Good | Mabuti |
+| BAD | Bad | Masama |
 
 These labels are semantic glosses, not claims that FSL maps word-for-word to
-English. Before recording the dataset, each selected sign and regional variant
-must be validated with a Deaf-produced FSL reference or qualified FSL signer.
+English. `WATER` replaces the ambiguous `DRINK/WATER` proposal so one model
+class represents one intended concept. Before recording the dataset, each
+selected sign and regional variant must be validated with a Deaf-produced FSL
+reference or qualified FSL signer.
 
 ## Planned architecture
 
@@ -88,10 +94,12 @@ must be validated with a Deaf-produced FSL reference or qualified FSL signer.
 3. The Windows computer extracts hand, pose, and necessary face/non-manual
    features and trains a temporal classifier.
 4. The Windows application performs live inference, rejects uncertain input,
-   displays recognized text, and sends it to an offline TTS engine.
+   displays English and Filipino text, and sends the selected language to an
+   offline TTS engine.
 5. The Pi remains the camera endpoint because no hardware upgrade is planned.
-6. Optional later work can send the recognized label back to the Pi for speech
-   if suitable audio hardware is attached, but Windows speech is the baseline.
+6. Windows audio is the baseline. Optional later work can pair a Bluetooth
+   speaker with the Pi and send only recognized text to the Pi for lightweight
+   local TTS, subject to voice-quality and language-support testing.
 
 Architecture status: **Provisional until hardware and sign set are confirmed.**
 
@@ -99,7 +107,7 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 
 | Phase | Goal | Status | Exit evidence |
 |---|---|---|---|
-| 0. Scope and hardware | Confirm equipment, language, sign set, and success criteria | In progress | All open Phase 0 questions answered |
+| 0. Scope and hardware | Confirm equipment, language, sign set, and success criteria | Complete | Hardware, vocabulary, evaluation, deployment, and output scope recorded |
 | 1. Camera validation | Reliably preview and record usable video | Complete | Second 10-second 720p30 clip decoded; hands and upper body visible |
 | 2. Capture application | Save labeled clips and metadata without overwriting data | Not started | At least 20 successful test clips across restart |
 | 3. Pilot dataset | Collect balanced recordings from multiple consenting signers | Not started | Dataset audit passes and signer groups are documented anonymously |
@@ -211,18 +219,18 @@ instructions succeed from a clean environment.
   collection. The validated camera becomes noisy and green-tinted in low light,
   and bright fluorescent clothing can bias exposure away from the hands.
 
-## Open questions
+## Prerequisites before Phase 3 participant collection
 
-1. Confirm or replace the proposed ten sign glosses.
-2. Which Deaf-produced FSL reference or qualified signer will validate the
-   chosen variants before participant recording?
-3. Should displayed/spoken output use English, Filipino, or both?
-4. Should speech play from the Windows computer, or is Pi-connected audio a
-   requirement?
+1. Which qualified Deaf FSL signer, teacher, interpreter, or Deaf-led
+   organization can validate the performed variants before participant
+   recording? Until identified, use the Benilde FSL Signbank as the initial
+   reference and do not call the sign variants finally validated.
 
 ## Next action
 
-Confirm or replace the proposed vocabulary and choose the text/speech language
-and playback device. Record the FSL validation source. Then close Phase 0 and
-implement the Phase 2 labeled capture application.
+Begin Phase 2 application development using the approved vocabulary, bilingual
+output mapping, default Filipino-then-English speech, and Windows audio
+baseline. Before participant dataset collection, record the qualified human or
+Deaf-led FSL validation source. Bluetooth audio on the Pi is an optional later
+integration, not a Phase 2 blocker.
 

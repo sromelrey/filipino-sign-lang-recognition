@@ -287,3 +287,10 @@ Phase 1 is complete. Camera capture at the requested 1280x720 and nominal
 30 FPS setting is operational. The next gate is completion of the remaining
 Phase 0 scope decisions before Phase 2 development begins.
 
+### Training-computer evidence
+
+The Windows development machine reports an Intel Core i5-12500H, 12 physical
+cores/16 logical processors, 15.7 GiB RAM, Intel Iris Xe graphics, and an NVIDIA
+GeForce RTX 3050 Laptop GPU with approximately 4 GiB dedicated VRAM. This is
+suitable for the planned landmark extraction and baseline model training.
+

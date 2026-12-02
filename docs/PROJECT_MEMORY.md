@@ -44,6 +44,9 @@ the Phase 2 capture application.
 - No PCIe AI accelerator was detected
 - Storage: approximately 51 GiB free during diagnostics
 - Thermal/power state: 37.9 C and `throttled=0x0` during diagnostics
+- Windows training computer: Intel Core i5-12500H (12 cores/16 logical
+  processors), 15.7 GiB RAM, Intel Iris Xe, and NVIDIA GeForce RTX 3050 Laptop
+  GPU with approximately 4 GiB dedicated VRAM
 
 ## Provisional MVP
 
@@ -193,15 +196,13 @@ instructions succeed from a clean environment.
 1. Is the target language FSL? If not, which language?
 2. What are the initial 10 signs?
 3. Are the selected signs static, dynamic, or mixed?
-4. What are the Windows training computer's CPU, RAM, and GPU?
-5. Must the final system recognize signers who were not in the training set?
-6. Is upgrading to a Pi 4 or Pi 5 possible if live inference is not practical
+4. Must the final system recognize signers who were not in the training set?
+5. Is upgrading to a Pi 4 or Pi 5 possible if live inference is not practical
    on the Pi Zero W?
 
 ## Next action
 
 Confirm the target sign language, initial sign vocabulary, static/dynamic mix,
-Windows training-computer specifications, unseen-signer requirement, and
-whether a future Pi upgrade is possible. Then close Phase 0 and implement the
-Phase 2 labeled capture application.
+unseen-signer requirement, and whether a future Pi upgrade is possible. Then
+close Phase 0 and implement the Phase 2 labeled capture application.
 

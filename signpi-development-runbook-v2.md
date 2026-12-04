@@ -60,6 +60,7 @@ The application must provide:
 - Automatic unique filenames.
 - JSON metadata beside every clip.
 - Retake/rejected status without deleting the original.
+- Optional HDMI preview when run locally on the Pi with `--preview`.
 
 Recommended output:
 
@@ -84,6 +85,10 @@ Required metadata:
 
 Exit gate: capture at least 20 test clips, restart the application, capture
 again, and verify that no existing file is overwritten.
+
+For framing before a recording, run `rpicam-hello --timeout 0` on the Pi's HDMI
+desktop and stop it with `Ctrl+C`. The capture script's `--preview` mode shows
+the same camera view during a recording.
 </details>
 
 <details>

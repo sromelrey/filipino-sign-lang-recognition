@@ -69,10 +69,10 @@ def positive_int(prompt: str, default: int) -> int:
         print("Please enter a positive whole number.")
 
 
-def run_capture(video_path: Path, duration: int) -> None:
+def run_capture(video_path: Path, duration: int, preview: bool) -> None:
     command = [
         "rpicam-vid",
-        "--nopreview",
+        "--qt-preview" if preview else "--nopreview",
         "--timeout",
         str(duration * 1000),
         "--width",
@@ -108,6 +108,11 @@ def main() -> int:
     parser.add_argument("--session-id", default="session_001")
     parser.add_argument("--duration", type=int, default=4)
     parser.add_argument("--count", type=int, default=0, help="0 means keep recording")
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="show the camera preview on the Pi's HDMI display",
+    )
     args = parser.parse_args()
 
     if args.duration <= 0 or args.count < 0:
@@ -139,7 +144,7 @@ def main() -> int:
 
             started_at = datetime.now(timezone.utc).isoformat()
             try:
-                run_capture(video_path, args.duration)
+                run_capture(video_path, args.duration, args.preview)
             except RuntimeError as error:
                 print(f"ERROR: {error}", file=sys.stderr)
                 return 1

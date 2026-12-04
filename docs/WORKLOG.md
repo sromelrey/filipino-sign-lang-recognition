@@ -462,6 +462,31 @@ verify the four files, then rerun the capture application for additional clips.
 
 Record 17 more test clips to reach the Phase 2 target of 20 successful clips.
 
+---
+
+## 2026-12-04 - HDMI preview option added
+
+### Objective
+
+Let the user check camera angle and framing on the Pi monitor while capturing.
+
+### Work completed
+
+- Added `--preview` to `scripts/capture_dataset.py`.
+- Preview mode uses the Pi's Qt camera preview and is intended for a local HDMI
+  desktop session.
+- Headless mode remains the default for SSH-driven capture.
+- Updated the script README and accordion runbook.
+
+### Verification
+
+- Python syntax check and Git diff check are pending after this update.
+
+### Next action
+
+Transfer the updated capture script to the Pi, run it locally on the HDMI
+desktop with `--preview`, and verify that the framing is visible during capture.
+
 ### Phase 2 transfer attempt
 
 - SSH connection to `signuser@signpi.local` succeeded.

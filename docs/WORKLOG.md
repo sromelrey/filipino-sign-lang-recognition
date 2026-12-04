@@ -424,3 +424,55 @@ Create the first restart-safe labeled capture workflow on the Raspberry Pi.
 
 Transfer the updated repository to the Pi and run the two-clip capture test.
 
+---
+
+## 2026-12-04 - Two-clip capture test passed
+
+### Evidence received from the user
+
+- The capture script started successfully on the Pi Zero W.
+- Clip 1 was accepted and saved as
+  `data/raw/signer_001/session_001/HELLO/clip_001.h264` with matching JSON.
+- Clip 2 was accepted and saved as
+  `data/raw/signer_001/session_001/THANK-YOU/clip_001.h264` with matching JSON.
+- Both recordings completed the requested four-second timeout.
+- The application reported `Capture complete: 2 clip(s).`
+
+### Decision
+
+Phase 2 remains in progress. The application behavior is proven for two clips;
+the exit gate still requires Windows file verification, restart/resume, and at
+least 20 successful test clips without overwriting.
+
+### Next action
+
+Exit the Pi shell, transfer the `data/raw/signer_001` directory to Windows,
+verify the four files, then rerun the capture application for additional clips.
+
+### Restart/resume evidence
+
+- The application was run again after the first session.
+- It created `HELLO/clip_002.h264` and `HELLO/clip_002.json` beside the existing
+  `clip_001` files.
+- Both files transferred to Windows successfully.
+- The Windows listing confirmed both clip numbers and matching metadata files;
+  no overwrite occurred.
+
+### Updated next action
+
+Record 17 more test clips to reach the Phase 2 target of 20 successful clips.
+
+### Phase 2 transfer attempt
+
+- SSH connection to `signuser@signpi.local` succeeded.
+- The SCP command was entered with literal backslash/backtick characters before
+  the arguments, so SCP printed its usage text and did not transfer `scripts`.
+- The Pi then correctly reported that
+  `/home/signuser/UCTHESIS/scripts/capture_dataset.py` did not exist.
+- No capture was attempted and no Pi files were changed by this failed command.
+
+### Next action
+
+Exit the Pi shell, rerun SCP with normal PowerShell backticks or as one line,
+then verify the script exists before running the capture test.
+

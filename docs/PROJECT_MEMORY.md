@@ -3,7 +3,7 @@
 > Purpose: durable context for future LLM sessions. Keep this file concise and
 > current. Historical detail belongs in `WORKLOG.md`.
 
-Last updated: 2026-12-02 (Asia/Manila)
+Last updated: 2026-12-04 (Asia/Manila)
 
 ## Current objective
 
@@ -109,7 +109,7 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 |---|---|---|---|
 | 0. Scope and hardware | Confirm equipment, language, sign set, and success criteria | Complete | Hardware, vocabulary, evaluation, deployment, and output scope recorded |
 | 1. Camera validation | Reliably preview and record usable video | Complete | Second 10-second 720p30 clip decoded; hands and upper body visible |
-| 2. Capture application | Save labeled clips and metadata without overwriting data | In progress | At least 20 successful test clips across restart |
+| 2. Capture application | Save labeled clips and metadata without overwriting data | In progress | 3 successful clips; 17 more remain |
 | 3. Pilot dataset | Collect balanced recordings from multiple consenting signers | Not started | Dataset audit passes and signer groups are documented anonymously |
 | 4. Preprocessing | Produce quality-checked temporal landmark sequences | Not started | Processing report and model-ready dataset manifest |
 | 5. Model baseline | Train and evaluate without signer leakage | Not started | Reproducible metrics, confusion matrix, and exported model |
@@ -228,10 +228,9 @@ instructions succeed from a clean environment.
 
 ## Next action
 
-Run the first two-clip capture test on the Pi with
-`python3 scripts/capture_dataset.py --signer-id signer_001 --session-id
-session_001 --count 2`. Return the complete terminal output and confirm which
-clips were accepted. Before participant dataset collection, record the qualified
-human or Deaf-led FSL validation source. Bluetooth audio on the Pi is an
-optional later integration, not a Phase 2 blocker.
+Transfer and verify the accepted test clips and JSON files on Windows. The
+restart test has passed; record 17 additional test clips to reach 20 without
+overwriting existing files. Before participant dataset collection,
+record the qualified human or Deaf-led FSL validation source. Bluetooth audio on
+the Pi is an optional later integration, not a Phase 2 blocker.
 

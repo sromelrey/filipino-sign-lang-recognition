@@ -513,6 +513,30 @@ the complete output.
 
 ---
 
+## 2026-12-05 - Dataset structural audit passed
+
+### Evidence received from the user
+
+- Audit reported 20 videos and 20 metadata files.
+- One anonymous signer (`signer_001`) and one session were detected.
+- All ten classes were represented.
+- Class counts: BAD 2, EAT 2, GOOD 2, HELLO 3, HELP 2, NO 2, THANK-YOU 2,
+  TOILET 1, WATER 2, YES 2.
+- Audit result: `AUDIT PASSED: files and metadata are structurally consistent`.
+
+### Decision
+
+The structural Phase 3 audit gate passed. Phase 4 preprocessing can begin using
+these clips as a pipeline test. They are not final participant training data:
+there is one signer and FSL variant validation remains pending.
+
+### Next action
+
+Prepare the Windows preprocessing environment and decode/extract landmarks from
+the audited test clips.
+
+---
+
 ## 2026-12-04 - HDMI preview option added
 
 ### Objective

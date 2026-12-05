@@ -12,7 +12,7 @@ Open one section at a time. The source of truth is [`docs/PROJECT_MEMORY.md`](do
 | Camera validation | Complete: 1280×720, nominal 30 FPS; full upper-body framing verified |
 | Project scope | FSL, 10 isolated signs, unseen signers, bilingual text/speech |
 | Speech | Windows computer first; Pi Bluetooth speaker optional later |
-| Current phase | Phase 3 — audit and prepare the dataset |
+| Current phase | Phase 4 — Windows preprocessing |
 | Training computer | Windows i5-12500H, 15.7 GiB RAM, RTX 3050 Laptop GPU |
 
 <details>
@@ -91,7 +91,7 @@ desktop and stop it with `Ctrl+C`. The capture script's `--preview` mode shows
 the same camera view during a recording.
 </details>
 
-<details open>
+<details>
 <summary><strong>Phase 3 — Audit and prepare the dataset ▶ current</strong></summary>
 
 Goal: verify the 20 test clips before landmark extraction or participant data
@@ -110,6 +110,17 @@ Audit checks:
 The next implementation is a Windows dataset-audit script. Do not begin final
 participant collection until a qualified Deaf/FSL source validates the selected
 sign variants.
+</details>
+
+<details open>
+<summary><strong>Phase 4 — Windows preprocessing ▶ current</strong></summary>
+
+Goal: extract hand/pose landmarks from the audited test clips on Windows and
+produce a model-ready manifest. This is a pipeline test, not final FSL model
+training: the current data contains one signer.
+
+The next implementation will install the Windows inference dependencies, decode
+the raw H.264 clips, extract temporal landmarks, and report missing detections.
 </details>
 
 <details>

@@ -110,8 +110,8 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 | 0. Scope and hardware | Confirm equipment, language, sign set, and success criteria | Complete | Hardware, vocabulary, evaluation, deployment, and output scope recorded |
 | 1. Camera validation | Reliably preview and record usable video | Complete | Second 10-second 720p30 clip decoded; hands and upper body visible |
 | 2. Capture application | Save labeled clips and metadata without overwriting data | Complete | Windows contains 20 videos and 20 matching JSON files; restart test passed |
-| 3. Pilot dataset | Audit and prepare recordings before landmark extraction | In progress | Dataset audit passes and signer groups are documented anonymously |
-| 4. Preprocessing | Produce quality-checked temporal landmark sequences | Not started | Processing report and model-ready dataset manifest |
+| 3. Pilot dataset | Audit and prepare recordings before landmark extraction | In progress - structural audit passed | Final participant data, FSL validation, and signer separation remain |
+| 4. Preprocessing | Produce quality-checked temporal landmark sequences | In progress | Processing report and model-ready dataset manifest |
 | 5. Model baseline | Train and evaluate without signer leakage | Not started | Reproducible metrics, confusion matrix, and exported model |
 | 6. Live recognition and output | Run stable Windows predictions from Pi camera input, then display and speak text | Not started | Measured FPS/latency plus verified text and speech output |
 | 7. Formal evaluation | Evaluate accuracy and robustness for the thesis | Not started | Final experiment tables and failure analysis |
@@ -232,9 +232,10 @@ instructions succeed from a clean environment.
 
 ## Next action
 
-Run `py scripts/audit_dataset.py data/raw` on Windows. Check that every video
-has matching JSON, metadata labels match directory labels, all ten classes are
-represented, clip files are non-empty, and signer/session splits are explicit.
+Build the Windows preprocessing environment and extract landmarks from the 20
+audited test clips. These clips validate the pipeline only; they are not final
+participant training data because there is one signer and FSL variant validation
+is still pending.
 These 20 clips are software-test data, not final validated FSL participant
 data.
 

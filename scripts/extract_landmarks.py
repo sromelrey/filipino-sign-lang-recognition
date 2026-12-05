@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import mediapipe as mp
+import numpy as np
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
@@ -47,7 +48,8 @@ def decode_frames(video_path: Path, width: int, height: int):
 
 
 def landmarks_for_frame(detector, frame_bytes: bytes, width: int, height: int, timestamp_ms: int):
-    image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_bytes)
+    frame = np.frombuffer(frame_bytes, dtype=np.uint8).reshape((height, width, 3))
+    image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame)
     result = detector.detect_for_video(image, timestamp_ms)
     hands = []
     for hand_index, hand in enumerate(result.hand_landmarks):

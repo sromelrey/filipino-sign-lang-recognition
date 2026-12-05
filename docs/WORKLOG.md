@@ -559,6 +559,21 @@ the audited test clips.
 Download `hand_landmarker.task`, run the WSL extraction command, and return the
 complete output including the per-clip frame and detection counts.
 
+### Extraction attempt result
+
+- MediaPipe initialized successfully after installing `libegl1`, `libgl1`, and
+  `libgles2` in WSL.
+- The first clip failed because the extractor passed raw `bytes` to
+  `mp.Image`; MediaPipe requires a NumPy image array.
+- FFmpeg's broken-pipe message was a consequence of that Python exception, not
+  a corrupt video.
+- Fixed `scripts/extract_landmarks.py` to reshape each decoded frame into a
+  NumPy `(height, width, 3)` array before creating `mp.Image`.
+
+### Next action
+
+Rerun the same extraction command after transferring/using the updated script.
+
 ---
 
 ## 2026-12-04 - HDMI preview option added

@@ -3,7 +3,7 @@
 > Purpose: durable context for future LLM sessions. Keep this file concise and
 > current. Historical detail belongs in `WORKLOG.md`.
 
-Last updated: 2026-12-04 (Asia/Manila)
+Last updated: 2026-12-05 (Asia/Manila)
 
 ## Current objective
 
@@ -109,8 +109,8 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 |---|---|---|---|
 | 0. Scope and hardware | Confirm equipment, language, sign set, and success criteria | Complete | Hardware, vocabulary, evaluation, deployment, and output scope recorded |
 | 1. Camera validation | Reliably preview and record usable video | Complete | Second 10-second 720p30 clip decoded; hands and upper body visible |
-| 2. Capture application | Save labeled clips and metadata without overwriting data | In progress | 3 successful clips; 17 more remain |
-| 3. Pilot dataset | Collect balanced recordings from multiple consenting signers | Not started | Dataset audit passes and signer groups are documented anonymously |
+| 2. Capture application | Save labeled clips and metadata without overwriting data | Complete | Windows contains 20 videos and 20 matching JSON files; restart test passed |
+| 3. Pilot dataset | Collect balanced recordings from multiple consenting signers | In progress | Dataset audit passes and signer groups are documented anonymously |
 | 4. Preprocessing | Produce quality-checked temporal landmark sequences | Not started | Processing report and model-ready dataset manifest |
 | 5. Model baseline | Train and evaluate without signer leakage | Not started | Reproducible metrics, confusion matrix, and exported model |
 | 6. Live recognition and output | Run stable Windows predictions from Pi camera input, then display and speak text | Not started | Measured FPS/latency plus verified text and speech output |
@@ -152,6 +152,10 @@ and camera metadata.
 
 Exit gate: at least 20 clips can be captured, the application can restart and
 resume, existing data is not overwritten, and invalid input is rejected.
+
+Status: **Complete on 2026-12-05.** The Pi produced 20 clips and 20 matching
+metadata files; Windows verified 20 `.h264` and 20 `.json` files. The restart
+test created `clip_002` without overwriting `clip_001`.
 
 ### Phase 3: Pilot dataset
 
@@ -228,9 +232,9 @@ instructions succeed from a clean environment.
 
 ## Next action
 
-Transfer and verify the accepted test clips and JSON files on Windows. The
-restart test has passed; record 17 additional test clips to reach 20 without
-overwriting existing files. Before participant dataset collection,
-record the qualified human or Deaf-led FSL validation source. Bluetooth audio on
-the Pi is an optional later integration, not a Phase 2 blocker.
+Implement and run the Phase 3 dataset audit on Windows. Check that every video
+has matching JSON, metadata labels match directory labels, all ten classes are
+represented, clip files are non-empty, and signer/session splits are explicit.
+These 20 clips are software-test data, not final validated FSL participant
+data.
 

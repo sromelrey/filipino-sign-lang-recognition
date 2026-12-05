@@ -12,7 +12,7 @@ Open one section at a time. The source of truth is [`docs/PROJECT_MEMORY.md`](do
 | Camera validation | Complete: 1280×720, nominal 30 FPS; full upper-body framing verified |
 | Project scope | FSL, 10 isolated signs, unseen signers, bilingual text/speech |
 | Speech | Windows computer first; Pi Bluetooth speaker optional later |
-| Current phase | Phase 2 — build the labeled capture application |
+| Current phase | Phase 3 — audit and prepare the dataset |
 | Training computer | Windows i5-12500H, 15.7 GiB RAM, RTX 3050 Laptop GPU |
 
 <details>
@@ -45,8 +45,8 @@ use bright, even front lighting, a stable camera, a plain background, and
 neutral clothing. Low light creates noise and a green cast.
 </details>
 
-<details open>
-<summary><strong>Phase 2 — Build labeled capture application ▶ current</strong></summary>
+<details>
+<summary><strong>Phase 2 — Build labeled capture application ✅</strong></summary>
 
 Goal: record clips that are consistently labeled and never overwrite earlier
 data.
@@ -89,6 +89,27 @@ again, and verify that no existing file is overwritten.
 For framing before a recording, run `rpicam-hello --timeout 0` on the Pi's HDMI
 desktop and stop it with `Ctrl+C`. The capture script's `--preview` mode shows
 the same camera view during a recording.
+</details>
+
+<details open>
+<summary><strong>Phase 3 — Audit and prepare the dataset ▶ current</strong></summary>
+
+Goal: verify the 20 test clips before landmark extraction or participant data
+collection.
+
+Audit checks:
+
+- Every `.h264` clip has one matching `.json` file.
+- Metadata `sign` matches the parent directory.
+- Every file is non-empty and signer/session IDs are anonymous.
+- All ten labels are represented.
+- Training, validation, and test signer groups will be kept separate.
+- These software-test clips are not treated as final linguistically validated
+  FSL data.
+
+The next implementation is a Windows dataset-audit script. Do not begin final
+participant collection until a qualified Deaf/FSL source validates the selected
+sign variants.
 </details>
 
 <details>

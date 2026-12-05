@@ -464,6 +464,33 @@ Record 17 more test clips to reach the Phase 2 target of 20 successful clips.
 
 ---
 
+## 2026-12-05 - Phase 2 capture gate completed
+
+### Evidence received from the user
+
+- Windows count: 20 `.h264` video files.
+- Windows count: 20 `.json` metadata files.
+- The restart test had already verified that `clip_002` was created without
+  overwriting `clip_001`.
+
+### Decision
+
+Phase 2 is complete. The project is now in Phase 3: dataset audit and pilot
+dataset preparation.
+
+### Important data note
+
+The 20 clips are software-test clips. They demonstrate capture and metadata
+behavior but are not yet final validated FSL training data. A qualified Deaf/FSL
+source must validate sign variants before participant collection.
+
+### Next action
+
+Implement a Windows audit script that checks file/metadata matching, labels,
+non-empty files, class coverage, and signer/session split readiness.
+
+---
+
 ## 2026-12-04 - HDMI preview option added
 
 ### Objective

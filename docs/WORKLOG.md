@@ -537,6 +537,30 @@ the audited test clips.
 
 ---
 
+## 2026-12-05 - Landmark extractor created
+
+### Work completed
+
+- Added `scripts/extract_landmarks.py`.
+- The extractor uses FFmpeg to decode raw H.264, MediaPipe Hand Landmarker in
+  VIDEO mode, and up to two hands per frame.
+- It writes per-clip landmark JSON and a dataset manifest under
+  `data/landmarks/`.
+- Added model/artifact ignore rules and run instructions.
+
+### Verification
+
+- Python syntax check and Git diff check passed.
+- Extraction has not yet run; the MediaPipe `.task` model still needs to be
+  downloaded.
+
+### Next action
+
+Download `hand_landmarker.task`, run the WSL extraction command, and return the
+complete output including the per-clip frame and detection counts.
+
+---
+
 ## 2026-12-04 - HDMI preview option added
 
 ### Objective

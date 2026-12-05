@@ -24,6 +24,8 @@ captures/
 # Generated models and experiment artifacts
 models/
 artifacts/
+data/landmarks/
+hand_landmarker.task
 runs/
 checkpoints/
 *.tflite

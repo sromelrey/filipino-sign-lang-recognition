@@ -48,3 +48,17 @@ The audit checks video/metadata pairs, labels, filenames, statuses, non-empty
 files, and coverage of all ten classes. It does not decode video yet; decoding
 and landmark extraction are separate Phase 4 steps.
 
+## Landmark extraction
+
+Download the MediaPipe hand model in the repository root:
+
+```powershell
+Invoke-WebRequest -Uri 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task' -OutFile hand_landmarker.task
+```
+
+Then run extraction in WSL:
+
+```powershell
+wsl /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/.venv-wsl/bin/python /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/scripts/extract_landmarks.py /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/raw --model /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/hand_landmarker.task --output /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks
+```
+

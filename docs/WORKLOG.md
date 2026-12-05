@@ -607,6 +607,20 @@ Rerun the same extraction command after transferring/using the updated script.
 
 ---
 
+## 2026-12-05 - Landmark quality report prepared
+
+### Work completed
+
+- Added `scripts/summarize_landmarks.py` to flag clips below 80% hand-detection
+  coverage from the extraction manifest.
+
+### Next action
+
+Exit the Pi SSH session and run the WSL summary command against
+`data/landmarks/manifest.json`. Review the flagged clips before training.
+
+---
+
 ## 2026-12-04 - HDMI preview option added
 
 ### Objective

@@ -62,3 +62,9 @@ Then run extraction in WSL:
 wsl /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/.venv-wsl/bin/python /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/scripts/extract_landmarks.py /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/raw --model /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/hand_landmarker.task --output /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks
 ```
 
+Summarize detection coverage:
+
+```powershell
+wsl /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/.venv-wsl/bin/python /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/scripts/summarize_landmarks.py /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks/manifest.json
+```
+

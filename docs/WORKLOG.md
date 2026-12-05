@@ -570,6 +570,15 @@ complete output including the per-clip frame and detection counts.
 - Fixed `scripts/extract_landmarks.py` to reshape each decoded frame into a
   NumPy `(height, width, 3)` array before creating `mp.Image`.
 
+### Second extraction attempt result
+
+- Clip 1 processed successfully: 99 frames and 99 frames with detected hands.
+- Clip 2 stopped because timestamps restarted at zero while the same MediaPipe
+  VIDEO detector was reused; MediaPipe requires monotonically increasing
+  timestamps across the detector lifetime.
+- FFmpeg's broken-pipe message was a consequence of that timestamp exception.
+- Fixed the extractor to apply a large per-clip timestamp offset.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

@@ -65,10 +65,18 @@ def landmarks_for_frame(detector, frame_bytes: bytes, width: int, height: int, t
     return hands
 
 
-def process_clip(detector, clip_path: Path, output_path: Path, width: int, height: int, fps: int):
+def process_clip(
+    detector,
+    clip_path: Path,
+    output_path: Path,
+    width: int,
+    height: int,
+    fps: int,
+    timestamp_offset_ms: int,
+):
     frames = []
     for index, frame_bytes in enumerate(decode_frames(clip_path, width, height)):
-        timestamp_ms = round(index * 1000 / fps)
+        timestamp_ms = timestamp_offset_ms + round(index * 1000 / fps)
         hands = landmarks_for_frame(detector, frame_bytes, width, height, timestamp_ms)
         frames.append({"frame": index, "timestamp_ms": timestamp_ms, "hands": hands})
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -124,7 +132,13 @@ def main() -> int:
             output = args.output / relative
             print(f"[{index}/{len(clips)}] {clip}", flush=True)
             frame_count, detected_frames = process_clip(
-                detector, clip, output, args.width, args.height, args.fps
+                detector,
+                clip,
+                output,
+                args.width,
+                args.height,
+                args.fps,
+                timestamp_offset_ms=(index - 1) * 1_000_000,
             )
             manifest.append(
                 {

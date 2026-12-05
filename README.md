@@ -40,6 +40,15 @@ python3 scripts/capture_dataset.py \
 Choose a sign from the menu, enter its repetition number, perform it during the
 recording, and accept or reject the clip. Return the complete terminal output.
 
+## Phase 3 dataset audit
+
+After transferring the captured data to Windows, run this from the repository
+root:
+
+```powershell
+py scripts/audit_dataset.py data/raw
+```
+
 ## Data safety
 
 Captured videos, participant data, generated datasets, trained models, and

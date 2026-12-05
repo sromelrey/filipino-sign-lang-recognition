@@ -36,3 +36,15 @@ data/raw/signer_001/session_001/HELLO/clip_001.json
 
 Use anonymous signer IDs only. Do not use participant names.
 
+## Dataset audit
+
+From the repository root on Windows, run:
+
+```powershell
+py scripts/audit_dataset.py data/raw
+```
+
+The audit checks video/metadata pairs, labels, filenames, statuses, non-empty
+files, and coverage of all ten classes. It does not decode video yet; decoding
+and landmark extraction are separate Phase 4 steps.
+

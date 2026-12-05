@@ -491,6 +491,28 @@ non-empty files, class coverage, and signer/session split readiness.
 
 ---
 
+## 2026-12-05 - Phase 3 dataset audit created
+
+### Work completed
+
+- Added `scripts/audit_dataset.py`.
+- Added Windows run instructions to the README and script guide.
+- The audit checks matching `.h264`/`.json` files, metadata schema fields,
+  label/folder agreement, file names, status values, non-empty clips, and all
+  ten-label coverage.
+
+### Verification
+
+- Python syntax check and Git diff check passed.
+- The audit has not yet been run against the transferred dataset.
+
+### Next action
+
+Run `py scripts/audit_dataset.py data/raw` from the repository root and return
+the complete output.
+
+---
+
 ## 2026-12-04 - HDMI preview option added
 
 ### Objective

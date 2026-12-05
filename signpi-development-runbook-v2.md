@@ -119,8 +119,9 @@ Goal: extract hand/pose landmarks from the audited test clips on Windows and
 produce a model-ready manifest. This is a pipeline test, not final FSL model
 training: the current data contains one signer.
 
-The next implementation will install the Windows inference dependencies, decode
-the raw H.264 clips, extract temporal landmarks, and report missing detections.
+The extractor now decodes the raw H.264 clips, extracts temporal hand landmarks,
+and writes per-clip JSON plus a manifest. Review detection coverage before
+training. The current 20 clips contain one signer and are pipeline-test data.
 </details>
 
 <details>

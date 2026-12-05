@@ -579,6 +579,28 @@ complete output including the per-clip frame and detection counts.
 - FFmpeg's broken-pipe message was a consequence of that timestamp exception.
 - Fixed the extractor to apply a large per-clip timestamp offset.
 
+### Final extraction result
+
+- All 20 clips processed successfully.
+- Frame counts ranged from 92 to 99 per clip.
+- Detection coverage was strong for most clips.
+- Lower coverage requires review in `HELP/clip_001` (49/98), `NO/clip_001`
+  (9/99), `YES/clip_001` (74/98), and `EAT/clip_002` (85/99).
+- The manifest was written to `data/landmarks/manifest.json`.
+- MediaPipe initialization and XNNPACK CPU messages were informational; the
+  `ALREADY_EXISTS` engine warning did not stop processing.
+
+### Decision
+
+Phase 4 extraction is successful for the pipeline test. Do not train a final
+model yet: review low-coverage clips and collect multi-signer, validated FSL
+data first.
+
+### Next action
+
+Generate a landmark quality summary and inspect low-coverage clips before the
+baseline training phase.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

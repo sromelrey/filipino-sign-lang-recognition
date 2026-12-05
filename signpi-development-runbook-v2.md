@@ -120,7 +120,8 @@ produce a model-ready manifest. This is a pipeline test, not final FSL model
 training: the current data contains one signer.
 
 The extractor now decodes the raw H.264 clips, extracts temporal hand landmarks,
-and writes per-clip JSON plus a manifest. Review detection coverage before
+and writes per-clip JSON plus a manifest. The quality report found 17/20 clips
+above 80% coverage. Re-record `NO`, `HELP`, and `YES` test clips before
 training. The current 20 clips contain one signer and are pipeline-test data.
 </details>
 

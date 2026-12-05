@@ -111,7 +111,7 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 | 1. Camera validation | Reliably preview and record usable video | Complete | Second 10-second 720p30 clip decoded; hands and upper body visible |
 | 2. Capture application | Save labeled clips and metadata without overwriting data | Complete | Windows contains 20 videos and 20 matching JSON files; restart test passed |
 | 3. Pilot dataset | Audit and prepare recordings before landmark extraction | In progress - structural audit passed | Final participant data, FSL validation, and signer separation remain |
-| 4. Preprocessing | Produce quality-checked temporal landmark sequences | In progress - extraction passed | Quality review and model-ready dataset checks remain |
+| 4. Preprocessing | Produce quality-checked temporal landmark sequences | In progress - quality review | Replace three low-coverage test clips before baseline modeling |
 | 5. Model baseline | Train and evaluate without signer leakage | Not started | Reproducible metrics, confusion matrix, and exported model |
 | 6. Live recognition and output | Run stable Windows predictions from Pi camera input, then display and speak text | Not started | Measured FPS/latency plus verified text and speech output |
 | 7. Formal evaluation | Evaluate accuracy and robustness for the thesis | Not started | Final experiment tables and failure analysis |
@@ -235,8 +235,10 @@ instructions succeed from a clean environment.
 Build the Windows preprocessing environment and extract landmarks from the 20
 audited test clips. These clips validate the pipeline only; they are not final
 participant training data because there is one signer and FSL variant validation
-is still pending. Extraction completed; review per-clip detection coverage and
-then prepare the baseline dataset representation.
+is still pending. Extraction completed. The quality report found 17/20 clips at
+or above 80% coverage and three below threshold: `NO/clip_001` (9.1%),
+`HELP/clip_001` (50.0%), and `YES/clip_001` (75.5%). Replace those test clips
+before preparing the baseline dataset representation.
 These 20 clips are software-test data, not final validated FSL participant
 data.
 

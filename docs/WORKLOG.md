@@ -601,6 +601,25 @@ data first.
 Generate a landmark quality summary and inspect low-coverage clips before the
 baseline training phase.
 
+### Quality summary result
+
+- 20 clips were summarized.
+- 17 clips met or exceeded the 80% detection threshold.
+- Review required for `NO/clip_001` (9/99, 9.1%), `HELP/clip_001` (49/98,
+  50.0%), and `YES/clip_001` (74/98, 75.5%).
+- `EAT/clip_002` passed at 85.9%.
+
+### Decision
+
+Do not train on the three low-coverage test clips. Re-record replacements with
+the hand clearly visible, good front lighting, and the same stable framing. The
+capture tool will create the next clip number, preserving the originals.
+
+### Next action
+
+On the Pi, record one replacement each for `NO`, `HELP`, and `YES`, then transfer
+the new clips to Windows and rerun landmark extraction and the quality summary.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

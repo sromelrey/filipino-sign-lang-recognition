@@ -668,6 +668,17 @@ excluded counts before installing the baseline classifier dependencies.
 Run the baseline command using `data/landmarks/training_manifest.json` and return
 the output. Treat the result as pipeline validation only.
 
+### Baseline attempt result
+
+- The script loaded the landmark files but failed when converting JSON landmark
+  dictionaries directly to floats.
+- Fixed `scripts/train_baseline.py` to convert each `{x, y, z}` point into a
+  numeric triplet before averaging.
+
+### Next action
+
+Rerun the same baseline command.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

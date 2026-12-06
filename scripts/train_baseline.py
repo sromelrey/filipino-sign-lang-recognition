@@ -26,7 +26,9 @@ def clip_features(landmark_path: Path) -> np.ndarray:
                 current[side] = hand["landmarks"]
         for side in values:
             if current[side] is not None:
-                values[side].append(current[side])
+                values[side].append(
+                    [[point["x"], point["y"], point["z"]] for point in current[side]]
+                )
     feature_values = []
     for side in ("Left", "Right"):
         hands = values[side]

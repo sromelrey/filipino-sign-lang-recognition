@@ -679,6 +679,26 @@ the output. Treat the result as pipeline validation only.
 
 Rerun the same baseline command.
 
+### Baseline smoke-test result
+
+- The baseline trained on 22 curated clips.
+- Each clip was represented by 126 averaged left/right hand-landmark features.
+- Training accuracy was 100.0%.
+- Model saved to `models/baseline.joblib`.
+- Metrics saved to `models/baseline_metrics.json`.
+
+### Interpretation
+
+The 100% score is expected to be optimistic because the model was evaluated on
+the same one-signer clips used for training. It is evidence that the feature,
+training, and export pipeline works—not evidence of generalization.
+
+### Next action
+
+Obtain qualified FSL validation and collect recordings from additional anonymous
+signers. Keep at least one signer completely held out for the first meaningful
+evaluation. Then rerun preprocessing and train a signer-independent baseline.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

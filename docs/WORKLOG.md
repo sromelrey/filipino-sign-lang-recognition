@@ -637,6 +637,25 @@ Curate a usable clip set and prepare the first baseline model representation.
 
 ---
 
+## 2026-12-07 - Recorded prediction and speech demo created
+
+### Work completed
+
+- Added `scripts/predict_clip.py` to load the baseline model, predict a saved
+  landmark clip, print confidence, and map labels to English/Filipino output.
+- Added optional `--speak`, which invokes Windows System.Speech through WSL.
+- Added `scripts/speak_prediction.ps1` as a direct Windows speech helper.
+
+### Limitation
+
+This uses the one-signer smoke-test model and is for end-to-end validation only.
+
+### Next action
+
+Run prediction on a saved HELLO clip with `--speak`, then test another label.
+
+---
+
 ## 2026-12-06 - Curated training manifest prepared
 
 ### Work completed

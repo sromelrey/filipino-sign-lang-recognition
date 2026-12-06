@@ -80,3 +80,11 @@ Train the first smoke-test baseline:
 wsl /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/.venv-wsl/bin/python /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/scripts/train_baseline.py /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks/training_manifest.json
 ```
 
+Predict a saved landmark clip and print bilingual output:
+
+```powershell
+wsl /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/.venv-wsl/bin/python /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/scripts/predict_clip.py /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks/signer_001/session_001/HELLO/clip_001.json --model /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/models/baseline.joblib --speak
+```
+
+This is a recorded-clip end-to-end smoke test, not live recognition.
+

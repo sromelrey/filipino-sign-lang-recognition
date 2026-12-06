@@ -635,6 +635,21 @@ as raw history but are excluded from any model-training manifest.
 
 Curate a usable clip set and prepare the first baseline model representation.
 
+---
+
+## 2026-12-06 - Curated training manifest prepared
+
+### Work completed
+
+- Added `scripts/build_training_manifest.py`.
+- The script retains clips at or above 80% hand-detection coverage and records
+  excluded clips without deleting raw video or landmark output.
+
+### Next action
+
+Run the script against `data/landmarks/manifest.json`, then inspect the kept and
+excluded counts before installing the baseline classifier dependencies.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

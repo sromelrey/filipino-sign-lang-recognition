@@ -620,6 +620,21 @@ capture tool will create the next clip number, preserving the originals.
 On the Pi, record one replacement each for `NO`, `HELP`, and `YES`, then transfer
 the new clips to Windows and rerun landmark extraction and the quality summary.
 
+### Replacement quality result
+
+- `HELP/clip_005`: 109/109 frames detected (100.0%).
+- `NO/clip_005`: 110/110 frames detected (100.0%).
+- `YES/clip_005`: 110/110 frames detected (100.0%).
+
+### Decision
+
+The replacement quality gate passed. Older low-coverage clips remain preserved
+as raw history but are excluded from any model-training manifest.
+
+### Next action
+
+Curate a usable clip set and prepare the first baseline model representation.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

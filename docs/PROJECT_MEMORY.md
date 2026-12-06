@@ -112,7 +112,7 @@ Architecture status: **Provisional until hardware and sign set are confirmed.**
 | 2. Capture application | Save labeled clips and metadata without overwriting data | Complete | Windows contains 20 videos and 20 matching JSON files; restart test passed |
 | 3. Pilot dataset | Audit and prepare recordings before landmark extraction | In progress - structural audit passed | Final participant data, FSL validation, and signer separation remain |
 | 4. Preprocessing | Produce quality-checked temporal landmark sequences | In progress - quality review passed for replacements | Curate usable clips and prepare baseline representation |
-| 5. Model baseline | Train and evaluate without signer leakage | Not started | Reproducible metrics, confusion matrix, and exported model |
+| 5. Model baseline | Train and evaluate without signer leakage | In progress - smoke test | Reproducible metrics, confusion matrix, and exported model |
 | 6. Live recognition and output | Run stable Windows predictions from Pi camera input, then display and speak text | Not started | Measured FPS/latency plus verified text and speech output |
 | 7. Formal evaluation | Evaluate accuracy and robustness for the thesis | Not started | Final experiment tables and failure analysis |
 | 8. Packaging | Make installation and demonstration reproducible | Not started | Clean-install test and complete demo procedure |

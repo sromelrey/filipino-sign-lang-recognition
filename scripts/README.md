@@ -74,3 +74,9 @@ Build a curated manifest without deleting low-quality raw data:
 wsl /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/.venv-wsl/bin/python /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/scripts/build_training_manifest.py /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks/manifest.json --output /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks/training_manifest.json
 ```
 
+Train the first smoke-test baseline:
+
+```powershell
+wsl /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/.venv-wsl/bin/python /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/scripts/train_baseline.py /mnt/c/Users/ROMEL/Documents/ChatGPT/UCTHESIS/data/landmarks/training_manifest.json
+```
+

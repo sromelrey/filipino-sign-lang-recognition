@@ -650,6 +650,24 @@ Curate a usable clip set and prepare the first baseline model representation.
 Run the script against `data/landmarks/manifest.json`, then inspect the kept and
 excluded counts before installing the baseline classifier dependencies.
 
+---
+
+## 2026-12-06 - Baseline classifier prepared
+
+### Work completed
+
+- Added `scripts/train_baseline.py`.
+- The baseline averages per-frame left/right hand landmarks into a fixed
+  126-feature clip vector and trains a Random Forest classifier.
+- It saves a smoke-test model and metrics JSON under `models/`.
+- Metrics explicitly identify training-set accuracy as non-generalizing because
+  all current clips are from one signer.
+
+### Next action
+
+Run the baseline command using `data/landmarks/training_manifest.json` and return
+the output. Treat the result as pipeline validation only.
+
 ### Next action
 
 Rerun the same extraction command after transferring/using the updated script.

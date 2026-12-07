@@ -823,4 +823,7 @@ then verify the script exists before running the capture test.
   rolling feature buffer, confidence threshold, and optional Windows speech.
 - Python syntax compilation passed under the WSL project environment.
 - Network camera streaming and on-screen GUI remain future work.
+- Replay of `HELLO/clip_010.h264` processed 109 frames and stabilized on HELLO
+  at roughly 70-77% confidence. Initial low-buffer NO predictions were treated
+  as startup noise, so the default warm-up was increased to 30 valid frames.
 

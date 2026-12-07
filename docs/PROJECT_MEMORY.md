@@ -271,5 +271,7 @@ seven classes remain planned but have no valid training data yet.
 Update 2026-12-07: Added `scripts/live_replay.py`, a first Phase 6 replay
 prototype using frame-by-frame MediaPipe detection, a rolling feature buffer,
 confidence thresholding, and optional Windows speech. It is not yet Pi network
-streaming or a GUI.
+streaming or a GUI. The first replay processed 109 frames and stabilized on
+HELLO at roughly 70-77% confidence; the initial low-buffer false NO output led
+to increasing the default minimum valid-frame warm-up to 30 frames.
 

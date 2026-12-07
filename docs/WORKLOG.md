@@ -36,6 +36,15 @@
 - Genuine HELP recordings should be transferred and quality-checked before
   reintroducing the HELP class.
 
+## 2026-12-07 (Asia/Manila) - Restricted pilot to valid signs
+
+- User clarified that BAD, EAT, GOOD, THANK-YOU, WATER, and TOILET clips were
+  random gestures and must not be used as labels.
+- Training was restricted to HELLO, YES, and NO using source exclusions.
+- Baseline retraining completed with 14 clips and 126 features per clip;
+  training smoke-test accuracy was 100.0%.
+- The remaining seven planned classes require genuine recordings later.
+
 ## Entry format
 
 Each material session should append an entry containing:
@@ -807,4 +816,11 @@ desktop with `--preview`, and verify that the framing is visible during capture.
 
 Exit the Pi shell, rerun SCP with normal PowerShell backticks or as one line,
 then verify the script exists before running the capture test.
+
+## 2026-12-07 (Asia/Manila) - Phase 6 replay prototype
+
+- Added `scripts/live_replay.py` for frame-by-frame replay with MediaPipe,
+  rolling feature buffer, confidence threshold, and optional Windows speech.
+- Python syntax compilation passed under the WSL project environment.
+- Network camera streaming and on-screen GUI remain future work.
 

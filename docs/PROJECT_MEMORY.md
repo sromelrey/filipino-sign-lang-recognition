@@ -262,3 +262,14 @@ training data. The manifest builder now supports repeatable `--exclude-source`
 filters; exclude the existing HELP source paths until genuine HELP recordings
 are transferred.
 
+Update 2026-12-07: User clarified that BAD, EAT, GOOD, THANK-YOU, WATER, and
+TOILET recordings were also random gestures. The current valid pilot vocabulary
+is therefore HELLO, YES, and NO only. The curated manifest contains 14 clips
+for these three classes and the baseline retrained successfully. The other
+seven classes remain planned but have no valid training data yet.
+
+Update 2026-12-07: Added `scripts/live_replay.py`, a first Phase 6 replay
+prototype using frame-by-frame MediaPipe detection, a rolling feature buffer,
+confidence thresholding, and optional Windows speech. It is not yet Pi network
+streaming or a GUI.
+

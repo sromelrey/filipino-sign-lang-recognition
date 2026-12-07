@@ -826,4 +826,7 @@ then verify the script exists before running the capture test.
 - Replay of `HELLO/clip_010.h264` processed 109 frames and stabilized on HELLO
   at roughly 70-77% confidence. Initial low-buffer NO predictions were treated
   as startup noise, so the default warm-up was increased to 30 valid frames.
+- Replay testing showed NO stable to 90.5%, HELLO above 70%, and YES unstable at
+  55-58% before changing to HELLO. Raised the default confidence threshold to
+  65% so uncertain YES results are suppressed.
 

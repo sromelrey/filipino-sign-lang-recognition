@@ -45,7 +45,7 @@ def main() -> int:
     parser.add_argument("--model", type=Path, default=Path("models/baseline.joblib"))
     parser.add_argument("--buffer", type=int, default=30)
     parser.add_argument("--min-valid", type=int, default=30)
-    parser.add_argument("--threshold", type=float, default=0.55)
+    parser.add_argument("--threshold", type=float, default=0.65)
     parser.add_argument("--speak", action="store_true")
     args = parser.parse_args()
     model = joblib.load(args.model)

@@ -274,4 +274,8 @@ confidence thresholding, and optional Windows speech. It is not yet Pi network
 streaming or a GUI. The first replay processed 109 frames and stabilized on
 HELLO at roughly 70-77% confidence; the initial low-buffer false NO output led
 to increasing the default minimum valid-frame warm-up to 30 frames.
+Replay testing then showed NO stable to 90.5%, HELLO stable above 70%, and YES
+unstable at 55-58% before changing to HELLO. The live prototype default
+confidence threshold is therefore 65%, suppressing uncertain YES results until
+more genuine YES examples are collected.
 

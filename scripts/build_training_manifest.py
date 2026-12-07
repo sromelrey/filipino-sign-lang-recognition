@@ -13,6 +13,8 @@ def main() -> int:
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--output", type=Path, default=Path("data/landmarks/training_manifest.json"))
     parser.add_argument("--min-ratio", type=float, default=0.80)
+    parser.add_argument("--exclude-source", action="append", default=[],
+                        help="Exclude clips whose source path contains this text; repeatable")
     args = parser.parse_args()
     source = json.loads(args.manifest.read_text(encoding="utf-8"))
     kept = []
@@ -22,9 +24,13 @@ def main() -> int:
         detected = int(item.get("detected_frames", 0))
         ratio = detected / frames if frames else 0.0
         record = {**item, "detection_ratio": ratio}
-        if ratio >= args.min_ratio:
+        source_video = str(item.get("source_video", ""))
+        manually_excluded = any(text in source_video for text in args.exclude_source)
+        if ratio >= args.min_ratio and not manually_excluded:
             kept.append(record)
         else:
+            if manually_excluded:
+                record["exclusion_reason"] = "manual source exclusion"
             excluded.append(record)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result = {
@@ -41,7 +47,8 @@ def main() -> int:
     if excluded:
         print("Excluded clips:")
         for item in excluded:
-            print(f"  {item['detection_ratio']:.1%} {item['source_video']}")
+            reason = f" ({item['exclusion_reason']})" if item.get("exclusion_reason") else ""
+            print(f"  {item['detection_ratio']:.1%} {item['source_video']}{reason}")
     return 0
 
 

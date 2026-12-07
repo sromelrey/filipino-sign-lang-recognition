@@ -3,7 +3,7 @@
 > Purpose: durable context for future LLM sessions. Keep this file concise and
 > current. Historical detail belongs in `WORKLOG.md`.
 
-Last updated: 2026-12-05 (Asia/Manila)
+Last updated: 2026-12-07 (Asia/Manila)
 
 ## Current objective
 
@@ -243,4 +243,22 @@ coverage. Older low-coverage clips remain in raw history but must be excluded
 from modeling.
 These 20 clips are software-test data, not final validated FSL participant
 data.
+
+Update 2026-12-07: HELLO augmentation produced a curated manifest with 25
+kept clips and 11 excluded low-coverage clips. The baseline retrained with 25
+clips and 126 features per clip; 100% is training smoke-test accuracy from one
+signer, not generalization. Next action: predict a good HELLO clip with the
+updated model, then collect signer-independent data. Recorded prediction of
+`HELLO/clip_010` correctly returned HELLO at 73% confidence with English and
+Filipino output and speech. Next action: test several other good clips, then
+begin the live-recognition prototype. Recorded prediction of `NO/clip_009`
+correctly returned NO at 69.5% confidence with bilingual output and speech.
+The recorded path has now been checked on HELLO, THANK-YOU, YES, and NO.
+Next action: implement the replay/live recognition prototype.
+
+Update 2026-12-07: User clarified that previously labeled HELP clips contain
+random hand counting rather than the HELP sign. They must not be used as HELP
+training data. The manifest builder now supports repeatable `--exclude-source`
+filters; exclude the existing HELP source paths until genuine HELP recordings
+are transferred.
 

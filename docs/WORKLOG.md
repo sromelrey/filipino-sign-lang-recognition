@@ -3,6 +3,39 @@
 > Chronological, append-only memory for LLM sessions. Do not store secrets or
 > participant-identifying information here.
 
+## 2026-12-07 (Asia/Manila) - HELLO augmentation and retraining
+
+- Curated manifest kept 25 clips and excluded 11 low-coverage clips.
+- Baseline retraining completed with 25 clips and 126 features per clip.
+- Training smoke-test accuracy was 100.0%; this is not signer-independent
+  evaluation because all clips are from one signer.
+- Next action: predict a good HELLO clip using the updated model.
+
+## 2026-12-07 (Asia/Manila) - Recorded HELLO prediction
+
+- `predict_clip.py` evaluated `HELLO/clip_010.json` with the retrained model.
+- Result: `Prediction: HELLO`, confidence `73.0%`, English `Hello`, Filipino
+  `Kumusta`; speech output was requested with `--speak`.
+- This validates the recorded prediction path for this clip only; it is not a
+  signer-independent accuracy result.
+
+## 2026-12-07 (Asia/Manila) - Recorded NO prediction
+
+- Landmark quality for `NO/clip_009` was 92.7% (102/110 frames).
+- The updated model predicted `NO` at 69.5% confidence and produced English and
+  Filipino output with speech requested.
+- Recorded predictions have now been checked for HELLO, THANK-YOU, YES, and NO.
+- Next action: implement the replay/live recognition prototype.
+
+## 2026-12-07 (Asia/Manila) - Corrected mislabeled HELP data
+
+- User clarified that existing HELP-labeled clips were random hand counting,
+  not the HELP sign.
+- Added `--exclude-source` to `build_training_manifest.py` so mislabeled raw
+  clips remain preserved but are excluded from training.
+- Genuine HELP recordings should be transferred and quality-checked before
+  reintroducing the HELP class.
+
 ## Entry format
 
 Each material session should append an entry containing:

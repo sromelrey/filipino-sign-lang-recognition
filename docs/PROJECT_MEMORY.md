@@ -291,3 +291,8 @@ more genuine YES examples are collected.
 
 Current gate: replay stability is working; steps 2-7 are not complete.
 
+Update 2026-12-07: Added `scripts/live_camera.py` for local webcam input. It
+reuses the classifier, 30-frame buffer, 65% threshold, bilingual overlay, and
+optional speech. WSL syntax compilation passed; Windows camera runtime test is
+pending because the webcam must be accessed from a Windows Python environment.
+

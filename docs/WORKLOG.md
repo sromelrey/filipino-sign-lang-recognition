@@ -12,6 +12,14 @@
 Implementation plan recorded for Phase 6; future work must satisfy each gate
 in order and retain the replay prototype as a regression test.
 
+## 2026-12-07 (Asia/Manila) - Windows camera input prototype
+
+- Added `scripts/live_camera.py` with webcam capture, MediaPipe detection,
+  rolling buffer, confidence threshold, bilingual overlay, and optional speech.
+- Python syntax compilation passed in WSL.
+- Runtime test is pending in Windows because WSL does not automatically expose
+  the laptop webcam.
+
 ## 2026-12-07 (Asia/Manila) - HELLO augmentation and retraining
 
 - Curated manifest kept 25 clips and excluded 11 low-coverage clips.

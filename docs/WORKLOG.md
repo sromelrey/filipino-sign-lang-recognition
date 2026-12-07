@@ -3,6 +3,15 @@
 > Chronological, append-only memory for LLM sessions. Do not store secrets or
 > participant-identifying information here.
 
+## 2026-12-07 (Asia/Manila) - Phase 6 implementation plan
+
+- Defined the live-app sequence: replay stability, Windows camera input, Pi
+  network stream, UI, speech cooldown, speech-to-text, and performance tests.
+- Current gate is replay stability; camera streaming and GUI are not complete.
+
+Implementation plan recorded for Phase 6; future work must satisfy each gate
+in order and retain the replay prototype as a regression test.
+
 ## 2026-12-07 (Asia/Manila) - HELLO augmentation and retraining
 
 - Curated manifest kept 25 clips and excluded 11 low-coverage clips.

@@ -279,3 +279,15 @@ unstable at 55-58% before changing to HELLO. The live prototype default
 confidence threshold is therefore 65%, suppressing uncertain YES results until
 more genuine YES examples are collected.
 
+## Phase 6 implementation plan
+
+1. Replay stability: rolling buffer, confidence threshold, and uncertain state.
+2. Windows camera input using the existing classifier.
+3. Pi local-network stream using the same Windows inference path.
+4. Live UI with preview, bilingual text, confidence, and status.
+5. Speech cooldown so stable signs are not repeated continuously.
+6. Separate Windows microphone speech-to-text extension.
+7. FPS, latency, no-sign, uncertain-case, and limitation testing.
+
+Current gate: replay stability is working; steps 2-7 are not complete.
+

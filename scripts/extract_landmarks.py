@@ -131,15 +131,19 @@ def main() -> int:
             relative = clip.relative_to(args.root).with_suffix(".json")
             output = args.output / relative
             print(f"[{index}/{len(clips)}] {clip}", flush=True)
-            frame_count, detected_frames = process_clip(
-                detector,
-                clip,
-                output,
-                args.width,
-                args.height,
-                args.fps,
-                timestamp_offset_ms=(index - 1) * 1_000_000,
-            )
+            try:
+                frame_count, detected_frames = process_clip(
+                    detector,
+                    clip,
+                    output,
+                    args.width,
+                    args.height,
+                    args.fps,
+                    timestamp_offset_ms=(index - 1) * 1_000_000,
+                )
+            except RuntimeError as exc:
+                print(f"  ERROR skipped: {exc}", flush=True)
+                continue
             manifest.append(
                 {
                     "source_video": str(clip),

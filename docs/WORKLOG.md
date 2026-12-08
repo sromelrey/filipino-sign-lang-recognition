@@ -860,3 +860,10 @@ then verify the script exists before running the capture test.
   55-58% before changing to HELLO. Raised the default confidence threshold to
   65% so uncertain YES results are suppressed.
 
+## 2026-12-08 (Asia/Manila) - Whisper speech-to-text verified
+
+- Created `.venv-whisper` with Python 3.12 and installed `faster-whisper`.
+- Pinned PyAV to 13.1.0 for compatibility.
+- Five-second microphone test correctly produced `Yes. No.` with language `en`.
+- Next action: integrate Whisper input with the live sign interface.
+

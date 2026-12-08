@@ -307,3 +307,8 @@ Update 2026-12-08: Added Windows-native speech-to-text prototype
 and System.Speech. It performs one 8-second recognition pass and reports text
 and confidence; continuous two-way UI integration remains pending.
 
+Update 2026-12-08: The Python 3.12 `.venv-whisper` environment works with
+`faster-whisper`, `sounddevice`, and PyAV 13.1.0. A five-second microphone test
+correctly transcribed `Yes. No.` locally. Next action: integrate Whisper input
+with the live sign-recognition interface.
+

@@ -46,6 +46,7 @@ def main() -> int:
     last_label = None
     last_spoken = 0.0
     speech_text = "Press S to speak"
+    display_label, display_confidence = "NO SIGN", 0.0
     frame_no = 0
     with mp.tasks.vision.HandLandmarker.create_from_options(options) as detector:
         while True:
@@ -59,7 +60,7 @@ def main() -> int:
             vector = frame_features(result)
             values.append(vector if np.any(vector) else None)
             valid = [item for item in values if item is not None]
-            label, confidence = "NO SIGN", 0.0
+            label, confidence = display_label, display_confidence
             if len(valid) == args.buffer:
                 features = np.mean(np.vstack(valid), axis=0).reshape(1, -1)
                 label = str(model.predict(features)[0])
@@ -67,13 +68,14 @@ def main() -> int:
                 confidence = float(probabilities[list(model.classes_).index(label)])
                 if confidence < args.threshold or (args.only and label not in args.only):
                     label = "UNCERTAIN"
+                display_label, display_confidence = label, confidence
                 elif args.speak and (label != last_label or time.monotonic() - last_spoken > 3):
                     english, filipino = OUTPUTS.get(label, (label, label))
                     speak(f"{filipino}. {english}")
                     last_spoken = time.monotonic()
                 last_label = label
-            english, filipino = OUTPUTS.get(label, (label, label))
-            cv2.putText(frame, f"{label} {confidence:.0%}", (20, 40),
+            english, filipino = OUTPUTS.get(display_label, (display_label, display_label))
+            cv2.putText(frame, f"{display_label} {display_confidence:.0%}", (20, 40),
                         cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 220, 0), 2)
             cv2.putText(frame, f"EN: {english} | FIL: {filipino}", (20, 78),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 220, 0), 2)

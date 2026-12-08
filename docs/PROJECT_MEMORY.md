@@ -302,3 +302,8 @@ script compiles successfully in `.venv-windows`. This is an offline data
 collection option while the Pi is unavailable; extraction support for MP4
 curation is the next integration task.
 
+Update 2026-12-08: Added Windows-native speech-to-text prototype
+(`scripts/speech_to_text_windows.py` and `.ps1`) using the default microphone
+and System.Speech. It performs one 8-second recognition pass and reports text
+and confidence; continuous two-way UI integration remains pending.
+

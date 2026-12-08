@@ -27,6 +27,12 @@ in order and retain the replay prototype as a regression test.
 - The script compiles successfully in `.venv-windows`.
 - Next action: integrate MP4 files with landmark extraction and curation.
 
+## 2026-12-08 (Asia/Manila) - Windows speech-to-text prototype
+
+- Added a one-pass Windows-native microphone recognizer using System.Speech.
+- Python wrapper syntax compiled successfully in `.venv-windows`.
+- Continuous two-way UI integration remains future work.
+
 ## 2026-12-07 (Asia/Manila) - HELLO augmentation and retraining
 
 - Curated manifest kept 25 clips and excluded 11 low-coverage clips.

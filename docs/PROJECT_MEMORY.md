@@ -296,3 +296,9 @@ reuses the classifier, 30-frame buffer, 65% threshold, bilingual overlay, and
 optional speech. WSL syntax compilation passed; Windows camera runtime test is
 pending because the webcam must be accessed from a Windows Python environment.
 
+Update 2026-12-08: Added `scripts/capture_windows.py`, which records labeled
+HELLO/YES/NO MP4 clips from a Windows webcam with countdown and metadata. The
+script compiles successfully in `.venv-windows`. This is an offline data
+collection option while the Pi is unavailable; extraction support for MP4
+curation is the next integration task.
+

@@ -20,6 +20,13 @@ in order and retain the replay prototype as a regression test.
 - Runtime test is pending in Windows because WSL does not automatically expose
   the laptop webcam.
 
+## 2026-12-08 (Asia/Manila) - Windows capture fallback
+
+- Added `scripts/capture_windows.py` for labeled HELLO/YES/NO webcam clips,
+  countdown, MP4 output, and JSON metadata.
+- The script compiles successfully in `.venv-windows`.
+- Next action: integrate MP4 files with landmark extraction and curation.
+
 ## 2026-12-07 (Asia/Manila) - HELLO augmentation and retraining
 
 - Curated manifest kept 25 clips and excluded 11 low-coverage clips.

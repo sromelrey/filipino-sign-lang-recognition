@@ -112,7 +112,7 @@ def main() -> int:
         print(f"ERROR: MediaPipe model not found: {args.model}", file=sys.stderr)
         print("Download hand_landmarker.task before running extraction.", file=sys.stderr)
         return 2
-    clips = sorted(args.root.rglob("*.h264"))
+    clips = sorted([*args.root.rglob("*.h264"), *args.root.rglob("*.mp4")])
     if not clips:
         print(f"ERROR: no .h264 clips found under {args.root}", file=sys.stderr)
         return 2

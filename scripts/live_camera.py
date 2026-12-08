@@ -47,6 +47,7 @@ def main() -> int:
     last_spoken = 0.0
     speech_text = "Press S to speak"
     display_label, display_confidence = "NO SIGN", 0.0
+    hold_until = 0.0
     frame_no = 0
     with mp.tasks.vision.HandLandmarker.create_from_options(options) as detector:
         while True:
@@ -61,7 +62,7 @@ def main() -> int:
             values.append(vector if np.any(vector) else None)
             valid = [item for item in values if item is not None]
             label, confidence = display_label, display_confidence
-            if len(valid) == args.buffer:
+            if len(valid) == args.buffer and time.monotonic() >= hold_until:
                 features = np.mean(np.vstack(valid), axis=0).reshape(1, -1)
                 label = str(model.predict(features)[0])
                 probabilities = model.predict_proba(features)[0]
@@ -92,6 +93,7 @@ def main() -> int:
                 speech_lines = [line for line in result.stdout.splitlines()
                                 if line.startswith("TEXT:")]
                 speech_text = speech_lines[-1][5:].strip() if speech_lines else "No speech detected"
+                hold_until = time.monotonic() + 3.0
             if key == ord("q"):
                 break
             frame_no += 1

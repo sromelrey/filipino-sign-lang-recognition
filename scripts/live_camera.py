@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
 import time
 from collections import deque
 from pathlib import Path
@@ -26,6 +27,10 @@ def main() -> int:
     parser.add_argument("--speak", action="store_true")
     parser.add_argument("--only", action="append", default=[],
                         help="Only announce these labels; repeatable")
+    parser.add_argument("--whisper-python", type=Path,
+                        default=Path(".venv-whisper/Scripts/python.exe"))
+    parser.add_argument("--speech-script", type=Path,
+                        default=Path("scripts/speech_to_text_whisper.py"))
     args = parser.parse_args()
 
     model = joblib.load(args.model)
@@ -40,6 +45,7 @@ def main() -> int:
     values = deque(maxlen=args.buffer)
     last_label = None
     last_spoken = 0.0
+    speech_text = "Press S to speak"
     frame_no = 0
     with mp.tasks.vision.HandLandmarker.create_from_options(options) as detector:
         while True:
@@ -71,8 +77,20 @@ def main() -> int:
                         cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 220, 0), 2)
             cv2.putText(frame, f"EN: {english} | FIL: {filipino}", (20, 78),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 220, 0), 2)
+            cv2.putText(frame, f"Speech: {speech_text}", (20, 112),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 220, 0), 2)
             cv2.imshow("SignPi live recognition - press Q to quit", frame)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
+            key = cv2.waitKey(1) & 0xFF
+            if key == ord("s"):
+                cv2.destroyWindow("SignPi live recognition - press Q to quit")
+                result = subprocess.run(
+                    [str(args.whisper_python), str(args.speech_script), "--model", "tiny.en"],
+                    text=True, capture_output=True, check=False,
+                )
+                speech_lines = [line for line in result.stdout.splitlines()
+                                if line.startswith("TEXT:")]
+                speech_text = speech_lines[-1][5:].strip() if speech_lines else "No speech detected"
+            if key == ord("q"):
                 break
             frame_no += 1
     capture.release()

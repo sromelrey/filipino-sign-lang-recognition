@@ -16,21 +16,17 @@ from mediapipe.tasks.python import vision
 
 
 def decode_frames(video_path: Path, width: int, height: int):
-    command = [
-        "ffmpeg",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-f",
-        "h264",
-        "-i",
-        str(video_path),
+    command = ["ffmpeg", "-hide_banner", "-loglevel", "error"]
+    if video_path.suffix.lower() == ".h264":
+        command.extend(["-f", "h264"])
+    command.extend([
+        "-i", str(video_path),
         "-f",
         "rawvideo",
         "-pix_fmt",
         "rgb24",
         "pipe:1",
-    ]
+    ])
     process = subprocess.Popen(command, stdout=subprocess.PIPE)
     frame_size = width * height * 3
     try:

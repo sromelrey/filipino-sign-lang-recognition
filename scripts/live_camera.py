@@ -24,6 +24,8 @@ def main() -> int:
     parser.add_argument("--buffer", type=int, default=30)
     parser.add_argument("--threshold", type=float, default=0.65)
     parser.add_argument("--speak", action="store_true")
+    parser.add_argument("--only", action="append", default=[],
+                        help="Only announce these labels; repeatable")
     args = parser.parse_args()
 
     model = joblib.load(args.model)
@@ -57,7 +59,7 @@ def main() -> int:
                 label = str(model.predict(features)[0])
                 probabilities = model.predict_proba(features)[0]
                 confidence = float(probabilities[list(model.classes_).index(label)])
-                if confidence < args.threshold:
+                if confidence < args.threshold or (args.only and label not in args.only):
                     label = "UNCERTAIN"
                 elif args.speak and (label != last_label or time.monotonic() - last_spoken > 3):
                     english, filipino = OUTPUTS.get(label, (label, label))

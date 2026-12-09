@@ -25,6 +25,8 @@ def main() -> int:
     parser.add_argument("--buffer", type=int, default=30)
     parser.add_argument("--threshold", type=float, default=0.65)
     parser.add_argument("--speak", action="store_true")
+    parser.add_argument("--speech-language", choices=("filipino", "english", "both"),
+                        default="filipino")
     parser.add_argument("--only", action="append", default=[],
                         help="Only announce these labels; repeatable")
     parser.add_argument("--whisper-python", type=Path,
@@ -92,7 +94,10 @@ def main() -> int:
                 if (label != "UNCERTAIN" and args.speak and
                         (label != last_label or time.monotonic() - last_spoken > 3)):
                     english, filipino = OUTPUTS.get(label, (label, label))
-                    speak(f"{filipino}. {english}")
+                    speech = (filipino if args.speech_language == "filipino" else
+                              english if args.speech_language == "english" else
+                              f"{filipino}. {english}")
+                    speak(speech)
                     last_spoken = time.monotonic()
                     sign_paused = True
                 last_label = label

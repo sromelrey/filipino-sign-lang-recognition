@@ -26,11 +26,20 @@ def main() -> int:
         record = {**item, "detection_ratio": ratio}
         source_video = str(item.get("source_video", ""))
         manually_excluded = any(text in source_video for text in args.exclude_source)
-        if ratio >= args.min_ratio and not manually_excluded:
+        metadata_path = Path(source_video).with_suffix(".json")
+        rejected = False
+        if metadata_path.is_file():
+            try:
+                rejected = json.loads(metadata_path.read_text(encoding="utf-8")).get("accepted") is False
+            except (OSError, json.JSONDecodeError):
+                pass
+        if ratio >= args.min_ratio and not manually_excluded and not rejected:
             kept.append(record)
         else:
             if manually_excluded:
                 record["exclusion_reason"] = "manual source exclusion"
+            elif rejected:
+                record["exclusion_reason"] = "recording rejected in metadata"
             excluded.append(record)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result = {

@@ -84,6 +84,13 @@ def main() -> int:
                         cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 220, 0), 2)
             cv2.imshow("SignPi live recognition - press Q to quit", frame)
             key = cv2.waitKey(1) & 0xFF
+            if key == ord("r"):
+                values.clear()
+                display_label, display_confidence = "NO SIGN", 0.0
+                last_label = None
+                speech_text = "Press S to speak"
+                hold_until = 0.0
+                continue
             if key == ord("s"):
                 cv2.destroyWindow("SignPi live recognition - press Q to quit")
                 result = subprocess.run(

@@ -32,6 +32,10 @@ def main() -> int:
     parser.add_argument("--speech-script", type=Path,
                         default=Path("scripts/speech_to_text_whisper.py"))
     args = parser.parse_args()
+    if not args.whisper_python.is_absolute():
+        args.whisper_python = Path.cwd() / args.whisper_python
+    if not args.speech_script.is_absolute():
+        args.speech_script = Path.cwd() / args.speech_script
 
     model = joblib.load(args.model)
     capture = cv2.VideoCapture(args.camera, cv2.CAP_DSHOW)
@@ -66,7 +70,12 @@ def main() -> int:
             if speech_process is not None and speech_process.poll() is not None:
                 output, _ = speech_process.communicate()
                 speech_lines = [line for line in output.splitlines() if line.startswith("TEXT:")]
-                speech_text = speech_lines[-1][5:].strip() if speech_lines else "No speech detected"
+                if speech_lines:
+                    speech_text = speech_lines[-1][5:].strip()
+                elif speech_process.returncode != 0:
+                    speech_text = f"Speech error ({speech_process.returncode})"
+                else:
+                    speech_text = "No speech detected"
                 hold_until = time.monotonic() + 3.0
                 speech_process = None
             if speech_process is not None:
@@ -107,7 +116,7 @@ def main() -> int:
                 hold_until = 0.0
                 sign_paused = False
                 continue
-            if key == ord("s"):
+            if key in (ord("s"), ord("S")):
                 if speech_process is None:
                     speech_process = subprocess.Popen(
                         [str(args.whisper_python), str(args.speech_script), "--model", "tiny.en"],

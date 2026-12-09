@@ -48,6 +48,7 @@ def main() -> int:
     speech_text = "Press S to speak"
     display_label, display_confidence = "NO SIGN", 0.0
     hold_until = 0.0
+    speech_process = None
     frame_no = 0
     with mp.tasks.vision.HandLandmarker.create_from_options(options) as detector:
         while True:
@@ -61,6 +62,14 @@ def main() -> int:
             vector = frame_features(result)
             values.append(vector if np.any(vector) else None)
             valid = [item for item in values if item is not None]
+            if speech_process is not None and speech_process.poll() is not None:
+                output, _ = speech_process.communicate()
+                speech_lines = [line for line in output.splitlines() if line.startswith("TEXT:")]
+                speech_text = speech_lines[-1][5:].strip() if speech_lines else "No speech detected"
+                hold_until = time.monotonic() + 3.0
+                speech_process = None
+            if speech_process is not None:
+                speech_text = "Listening..."
             label, confidence = display_label, display_confidence
             if len(valid) == args.buffer and time.monotonic() >= hold_until:
                 features = np.mean(np.vstack(valid), axis=0).reshape(1, -1)
@@ -88,19 +97,15 @@ def main() -> int:
                 values.clear()
                 display_label, display_confidence = "NO SIGN", 0.0
                 last_label = None
-                speech_text = "Press S to speak"
+                speech_text = "Warming up..."
                 hold_until = 0.0
                 continue
             if key == ord("s"):
-                cv2.destroyWindow("SignPi live recognition - press Q to quit")
-                result = subprocess.run(
-                    [str(args.whisper_python), str(args.speech_script), "--model", "tiny.en"],
-                    text=True, capture_output=True, check=False,
-                )
-                speech_lines = [line for line in result.stdout.splitlines()
-                                if line.startswith("TEXT:")]
-                speech_text = speech_lines[-1][5:].strip() if speech_lines else "No speech detected"
-                hold_until = time.monotonic() + 3.0
+                if speech_process is None:
+                    speech_process = subprocess.Popen(
+                        [str(args.whisper_python), str(args.speech_script), "--model", "tiny.en"],
+                        text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                    )
             if key == ord("q"):
                 break
             frame_no += 1

@@ -49,6 +49,7 @@ def main() -> int:
     display_label, display_confidence = "NO SIGN", 0.0
     hold_until = 0.0
     speech_process = None
+    sign_paused = False
     frame_no = 0
     with mp.tasks.vision.HandLandmarker.create_from_options(options) as detector:
         while True:
@@ -71,7 +72,7 @@ def main() -> int:
             if speech_process is not None:
                 speech_text = "Listening..."
             label, confidence = display_label, display_confidence
-            if len(valid) == args.buffer and time.monotonic() >= hold_until:
+            if not sign_paused and len(valid) == args.buffer and time.monotonic() >= hold_until:
                 features = np.mean(np.vstack(valid), axis=0).reshape(1, -1)
                 label = str(model.predict(features)[0])
                 probabilities = model.predict_proba(features)[0]
@@ -83,6 +84,7 @@ def main() -> int:
                     english, filipino = OUTPUTS.get(label, (label, label))
                     speak(f"{filipino}. {english}")
                     last_spoken = time.monotonic()
+                    sign_paused = True
                 last_label = label
             english, filipino = OUTPUTS.get(display_label, (display_label, display_label))
             cv2.putText(frame, f"{display_label} {display_confidence:.0%}", (20, 40),
@@ -91,6 +93,9 @@ def main() -> int:
                         cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 220, 0), 2)
             cv2.putText(frame, f"Speech: {speech_text}", (20, 112),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 220, 0), 2)
+            if sign_paused:
+                cv2.putText(frame, "SIGN PAUSED - press S, then R for next sign", (20, 146),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 180, 255), 2)
             cv2.imshow("SignPi live recognition - press Q to quit", frame)
             key = cv2.waitKey(1) & 0xFF
             if key == ord("r"):
@@ -99,6 +104,7 @@ def main() -> int:
                 last_label = None
                 speech_text = "Warming up..."
                 hold_until = 0.0
+                sign_paused = False
                 continue
             if key == ord("s"):
                 if speech_process is None:

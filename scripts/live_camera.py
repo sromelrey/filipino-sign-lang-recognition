@@ -80,7 +80,8 @@ def main() -> int:
                 if confidence < args.threshold or (args.only and label not in args.only):
                     label = "UNCERTAIN"
                 display_label, display_confidence = label, confidence
-                if args.speak and (label != last_label or time.monotonic() - last_spoken > 3):
+                if (label != "UNCERTAIN" and args.speak and
+                        (label != last_label or time.monotonic() - last_spoken > 3)):
                     english, filipino = OUTPUTS.get(label, (label, label))
                     speak(f"{filipino}. {english}")
                     last_spoken = time.monotonic()

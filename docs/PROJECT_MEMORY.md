@@ -3,7 +3,7 @@
 > Purpose: durable context for future LLM sessions. Keep this file concise and
 > current. Historical detail belongs in `WORKLOG.md`.
 
-Last updated: 2026-12-07 (Asia/Manila)
+Last updated: 2026-12-12 (Asia/Manila)
 
 ## Current objective
 
@@ -63,7 +63,16 @@ a dataset-collection prerequisite**
 - Recognition unit: one isolated sign at a time, not continuous sentences
 - Initial capture target: 1280 x 720 at 30 FPS
 - Evaluation must include previously unseen signers
-- No Raspberry Pi upgrade is planned
+- The original research assumed that the Raspberry Pi Zero W could perform the
+  complete recognition pipeline independently. Development diagnostics showed
+  that its single-core ARMv6 processor and 426 MiB usable memory are not
+  sufficient for the selected feature-extraction and recognition stack.
+- The current feasibility prototype therefore uses the Pi Zero W as the camera
+  endpoint and a Windows laptop for feature extraction, model inference, UI,
+  and speech.
+- A Raspberry Pi 5 is the intended stronger deployment target, but acquisition
+  and on-device performance validation are still pending. Do not claim that the
+  current software has been demonstrated on a Raspberry Pi 5.
 
 ### Approved initial gloss vocabulary and output mapping
 
@@ -89,19 +98,41 @@ reference or qualified FSL signer.
 ## Planned architecture
 
 1. The Pi Zero W and IMX219 camera capture labeled training clips and later
-   provide frames or short sequences over the local network.
+   provide frames or short sequences over the local network. This split
+   architecture is the implemented feasibility prototype, not the originally
+   proposed standalone deployment.
 2. The capture application writes video plus anonymous JSON metadata.
 3. The Windows computer extracts hand, pose, and necessary face/non-manual
    features and trains a temporal classifier.
 4. The Windows application performs live inference, rejects uncertain input,
    displays English and Filipino text, and sends the selected language to an
    offline TTS engine.
-5. The Pi remains the camera endpoint because no hardware upgrade is planned.
+5. The Pi Zero W remains the prototype camera endpoint because it cannot
+   practically host the selected full recognition stack.
 6. Windows audio is the baseline. Optional later work can pair a Bluetooth
    speaker with the Pi and send only recognized text to the Pi for lightweight
    local TTS, subject to voice-quality and language-support testing.
+7. The intended next hardware iteration is to deploy and benchmark as much of
+   the pipeline as practical on a Raspberry Pi 5 after that device is obtained.
+   Its achievable FPS, latency, thermals, and model compatibility are
+   unconfirmed until measured.
 
-Architecture status: **Provisional until hardware and sign set are confirmed.**
+Architecture status: **Pi Zero W plus Windows laptop feasibility prototype is
+confirmed. Raspberry Pi 5 standalone or reduced-laptop deployment remains a
+planned, untested future iteration.**
+
+### Architecture evolution and thesis interpretation
+
+The initial research design overestimated the processing capability of the
+Raspberry Pi Zero W. Hardware diagnostics during development provided evidence
+that the chosen computer-vision feature extraction and recognition workload
+requires a stronger processor and substantially more memory. Rather than
+abandoning the study, the prototype separated responsibilities: the Pi Zero W
+handles camera capture, while the Windows laptop performs the computationally
+intensive stages. This prototype demonstrates the feasibility of the complete
+workflow and identifies the minimum hardware constraint that must be addressed
+in the next iteration. A Raspberry Pi 5 is the proposed target for that
+iteration, but no Raspberry Pi 5 performance claim may be made before testing.
 
 ## Phase tracker
 
@@ -311,4 +342,11 @@ Update 2026-12-08: The Python 3.12 `.venv-whisper` environment works with
 `faster-whisper`, `sounddevice`, and PyAV 13.1.0. A five-second microphone test
 correctly transcribed `Yes. No.` locally. Next action: integrate Whisper input
 with the live sign-recognition interface.
+
+Update 2026-12-12: Added a constrained speech vocabulary and intent-matching
+design. Whisper transcripts will be normalized to approved canonical phrases
+and intents; low-confidence or unmatched speech maps to `PLEASE_REPEAT`. This
+reduces transcription errors and makes two-way communication measurable and
+reproducible. The final sign-language target (FSL versus ASL) must still be
+confirmed before final recordings.
 

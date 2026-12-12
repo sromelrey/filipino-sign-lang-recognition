@@ -867,3 +867,40 @@ then verify the script exists before running the capture test.
 - Five-second microphone test correctly produced `Yes. No.` with language `en`.
 - Next action: integrate Whisper input with the live sign interface.
 
+---
+
+## 2026-12-12 (Asia/Manila) - Architecture evolution clarified
+
+### Context received
+
+- The initial research assumed that the Raspberry Pi Zero W could host the
+  system's selected feature-extraction and recognition workload.
+- Development showed that the Pi Zero W is underpowered for that complete
+  pipeline.
+- The current prototype therefore assigns camera capture to the Pi Zero W and
+  computationally intensive processing to a Windows laptop.
+- A Raspberry Pi 5 is the intended stronger hardware target, but acquisition
+  and runtime validation are pending.
+
+### Decision
+
+Present the Pi Zero W plus laptop implementation as a feasibility prototype and
+an evidence-based architecture adaptation. Do not describe Raspberry Pi 5
+deployment or performance as completed until it is tested and measured.
+
+### Defense implication
+
+Students should explain the original assumption, the hardware evidence that
+invalidated it, the resulting split architecture, and the Raspberry Pi 5
+deployment as future work. This is a development finding and limitation, not
+proof that the untested Raspberry Pi 5 will meet the target performance.
+
+## 2026-12-12 (Asia/Manila) - Constrained speech intents added
+
+- Added a 20-phrase canonical speech vocabulary and intent-normalization design
+  to the runbook.
+- Unmatched or low-confidence transcripts should produce `PLEASE_REPEAT`.
+- Rationale: fewer unintended outputs, reproducible evaluation, and clearer
+  comparison with constrained speech-interface/AAC-style systems.
+- Open decision: confirm whether the final sign-language target is FSL or ASL.
+

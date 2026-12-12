@@ -184,6 +184,25 @@ audio does not block recognition.
 
 Pi Bluetooth audio is possible later because the Pi has Bluetooth support, but
 it is not a blocker. Windows audio remains the baseline.
+
+### Constrained speech vocabulary and intent matching
+
+Speech-to-text is not treated as unrestricted conversation. The application
+normalizes the transcript and maps it to a small approved phrase/intent list.
+For example, “And help”, “Can you help me?”, and “I need help” may map to the
+canonical intent `REQUEST_HELP`, displayed as “I need help”. If confidence is
+too low or no intent matches, the application displays `PLEASE_REPEAT` rather
+than inventing a response.
+
+Initial canonical phrases are: Hello; Good morning; Good afternoon; Good
+evening; Yes; No; How are you?; Nice to meet you; I’m fine; Thank you; I need
+help; Please wait; Please repeat; I do not understand; What is your name?; My
+name is ___; Where are you going?; I need water; I am hungry; and Goodbye.
+
+This improves reliability, makes errors measurable, reduces unintended speech,
+and gives the thesis a reproducible vocabulary for comparison with speech-
+interface and AAC-style studies. It does not claim natural language is limited
+to these phrases.
 </details>
 
 <details>

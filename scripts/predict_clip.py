@@ -11,12 +11,16 @@ from pathlib import Path
 import joblib
 
 from train_baseline import clip_features
+from temporal_features import temporal_clip_features
 
 OUTPUTS = {
-    "HELLO": ("Hello", "Kumusta"), "THANK-YOU": ("Thank you", "Salamat"),
-    "YES": ("Yes", "Oo"), "NO": ("No", "Hindi"), "HELP": ("Help", "Tulong"),
-    "EAT": ("Eat", "Kain"), "WATER": ("Water", "Tubig"),
-    "TOILET": ("Toilet", "Banyo"), "GOOD": ("Good", "Mabuti"), "BAD": ("Bad", "Masama"),
+    "HELLO": ("Hi/Hello", "Kumusta"),
+    "GOOD-MORNING": ("Good morning", "Magandang umaga"),
+    "YES": ("Yes", "Oo"), "NO": ("No", "Hindi"),
+    "HOW-ARE-YOU": ("How are you?", "Kumusta ka?"),
+    "NICE-TO-MEET-YOU": ("Nice to meet you", "Ikinagagalak kong makilala ka"),
+    "THANK-YOU": ("Thank you", "Salamat"),
+    "K": ("K", "K"), "E": ("E", "E"), "N": ("N", "N"),
 }
 
 
@@ -35,7 +39,11 @@ def main() -> int:
     parser.add_argument("--speak", action="store_true")
     args = parser.parse_args()
     model = joblib.load(args.model)
-    features = clip_features(args.landmarks).reshape(1, -1)
+    temporal_steps = getattr(model, "temporal_steps_", None)
+    if temporal_steps is None:
+        features = clip_features(args.landmarks).reshape(1, -1)
+    else:
+        features = temporal_clip_features(args.landmarks, temporal_steps).reshape(1, -1)
     label = str(model.predict(features)[0])
     probabilities = model.predict_proba(features)[0]
     classes = list(model.classes_)

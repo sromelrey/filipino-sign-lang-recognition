@@ -11,15 +11,15 @@ from pathlib import Path
 
 LABELS = {
     "HELLO",
-    "THANK-YOU",
+    "GOOD-MORNING",
     "YES",
     "NO",
-    "HELP",
-    "EAT",
-    "WATER",
-    "TOILET",
-    "GOOD",
-    "BAD",
+    "HOW-ARE-YOU",
+    "NICE-TO-MEET-YOU",
+    "THANK-YOU",
+    "K",
+    "E",
+    "N",
 }
 REQUIRED_FIELDS = {
     "schema_version",
@@ -41,6 +41,11 @@ def error(errors: list[str], message: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="dataset root, e.g. data/raw")
+    parser.add_argument(
+        "--allow-missing-labels",
+        action="store_true",
+        help="audit a partial batch without requiring every vocabulary label",
+    )
     args = parser.parse_args()
     root = args.root
     if not root.is_dir():
@@ -110,7 +115,7 @@ def main() -> int:
             print(f"- {item}")
         return 1
     missing_labels = LABELS - labels.keys()
-    if missing_labels:
+    if missing_labels and not args.allow_missing_labels:
         print(f"\nAUDIT FAILED: missing labels: {sorted(missing_labels)}")
         return 1
     if len(clips) != len(metadata_files):

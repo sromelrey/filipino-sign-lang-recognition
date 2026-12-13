@@ -74,26 +74,25 @@ a dataset-collection prerequisite**
   and on-device performance validation are still pending. Do not claim that the
   current software has been demonstrated on a Raspberry Pi 5.
 
-### Approved initial gloss vocabulary and output mapping
+### Current FSL capture vocabulary and output mapping
 
 | Model gloss | English output | Filipino output |
 |---|---|---|
-| HELLO | Hello | Kumusta |
-| THANK-YOU | Thank you | Salamat |
+| HELLO | Hi/Hello | Kumusta |
+| GOOD-MORNING | Good morning | Magandang umaga |
 | YES | Yes | Oo |
 | NO | No | Hindi |
-| HELP | Help | Tulong |
-| EAT | Eat | Kain |
-| WATER | Water | Tubig |
-| TOILET | Toilet | Banyo |
-| GOOD | Good | Mabuti |
-| BAD | Bad | Masama |
+| HOW-ARE-YOU | How are you? | Kumusta ka? |
+| NICE-TO-MEET-YOU | Nice to meet you | Ikinagagalak kong makilala ka |
+| THANK-YOU | Thank you | Salamat |
+| K | K | K |
+| E | E | E |
+| N | N | N |
 
-These labels are semantic glosses, not claims that FSL maps word-for-word to
-English. `WATER` replaces the ambiguous `DRINK/WATER` proposal so one model
-class represents one intended concept. Before recording the dataset, each
-selected sign and regional variant must be validated with a Deaf-produced FSL
-reference or qualified FSL signer.
+The user finalized a ten-class vocabulary on 2026-12-14, removing IM-GOOD. These labels are semantic glosses,
+not claims that FSL maps word-for-word to English. Before recording the new
+classes, each selected sign and regional variant must be checked against a
+Deaf-produced FSL reference or qualified FSL signer.
 
 ## Planned architecture
 
@@ -350,3 +349,97 @@ reduces transcription errors and makes two-way communication measurable and
 reproducible. The final sign-language target (FSL versus ASL) must still be
 confirmed before final recordings.
 
+Update 2026-12-13: The user confirmed FSL for the new `YES` recordings.
+`signer_001/session_005/YES` transferred to Windows with 20 nonempty videos and
+20 matching metadata files: 18 accepted and 2 rejected. The first ten clips
+were excluded because they used the earlier overly tight framing. Of the ten
+correctly framed clips (`clip_011`-`clip_020`), seven met the 80% landmark
+coverage threshold; clips 011, 012, and 014 were held out at 66.7%, 66.7%, and
+68.8% coverage. The active baseline now contains 33 clips (HELLO 7, NO 8,
+YES 18). Held-out YES clip-level predictions were 97.5%, 93.0%, and 96.5%; the
+rolling replay of corrected `clip_020` was stable at 92.5-99% after changing
+the warm-up from an overly strict 30-of-30 detections to a verified 25-of-30.
+HELLO and NO replay regression checks also passed. All evidence remains from
+one signer and is not signer-independent accuracy. Next action: run the active
+live-camera path, then collect correctly validated data for the remaining seven
+FSL classes and additional anonymous signers.
+
+Update 2026-12-13: Default capture duration increased from four to six seconds
+for the revised vocabulary, especially GOOD-MORNING, GOOD-AFTERNOON, and
+GOOD-EVENING. The active three-class recognizer retains its verified 25-valid-
+frames-in-30 warm-up. The seven new multi-part phrases require a temporal
+sequence representation/classifier before changing the live recognition
+window; the current clip-average baseline discards movement order and must not
+be presented as adequate for those phrases.
+
+Update 2026-12-13: Three six-second GOOD-MORNING pilot clips were transferred
+and passed structural and landmark checks (84.7-90.4% hand coverage). An
+isolated four-class pilot trained on clips 001-002 misclassified held-out
+clip 003 as HELLO at 68.5%. The candidate was not promoted, and the active
+HELLO/YES/NO model remains unchanged. Next action: collect more varied,
+validated GOOD-MORNING clips, retain held-out samples, and implement a temporal
+sequence representation before attempting live-app support for the phrase.
+
+Update 2026-12-13: Ten additional GOOD-MORNING clips from session 007 were
+transferred; all pairs were valid, but only five passed the 80% landmark gate.
+A temporal pilot using 30 ordered steps plus motion features correctly labeled
+all three held-out session 006 clips as GOOD-MORNING at 39.2-51.5%, improving
+on the averaged model but remaining below the 65% production threshold. Replay
+alternated between HELLO and GOOD-MORNING before reaching up to 58.8%. Temporal
+model support was added to replay and the Windows app without replacing the
+active three-class baseline. Next action: run a GOOD-MORNING-only experimental
+Windows test at a 35% threshold, then collect more varied data before promotion.
+
+Update 2026-12-13: `session_010` transferred and audited successfully with 20
+videos and 20 metadata files, containing 10 GOOD-AFTERNOON and 10 GOOD-EVENING
+clips. Landmark extraction completed for all 20 clips. Only one clip passed the
+80% hand-detection threshold, with the other 19 ranging from 49.3% to 78.4%.
+The next action is to correct framing and repeat these two recording batches
+before training or live-app testing.
+
+Update 2026-12-13: `session_011` transferred with 10 nonempty GOOD-MORNING
+videos and 10 matching metadata files. Landmark extraction completed. Only two
+clips passed the 80% detection threshold at 84.9% and 94.7%. The other eight
+ranged from 31.1% to 74.0%, so the production model remains unchanged.
+
+Update 2026-12-13: `session_012` landmark extraction completed for 10
+GOOD-MORNING clips. Only `clip_006` passed the 80% threshold at 91.8%. The
+other nine ranged from 50.0% to 78.1%, so this batch is not ready for model
+training or Windows production testing.
+
+Update 2026-12-13: A Windows webcam batch of 10 GOOD-MORNING MP4 clips was
+captured and extracted. Only `clip_003` passed the 80% landmark threshold at
+80.4%; the other nine ranged from 38.0% to 50.5%. Low coverage therefore also
+occurs with the Windows webcam. The issue requires improved framing, lighting,
+and hand visibility during the sign, and is not attributable to the Pi camera
+alone.
+
+Update 2026-12-13: The 1640x1232 preview and 1280x720 recording dimensions
+were found to produce different framing. The capture app now accepts explicit
+width and height values, and the general Pi recording workflow uses 1640x1232
+with matching landmark-extraction dimensions so preview and recorded frames
+match.
+
+Update 2026-12-13: `session_014` was recorded and extracted at matching
+1640x1232 dimensions. Two of 10 GOOD-MORNING clips passed the 80% landmark
+threshold, at 90.2% and 96.7%. The other eight ranged from 62.9% to 77.0%.
+The resolution mismatch is resolved, but the batch is still too small for
+production training.
+
+Update 2026-12-13: A controlled 1640x1232 YES clip in `session_015` reached
+69.5% hand-detection coverage. This simple-sign test also missed the 80% gate,
+so resolution alone does not explain the low coverage. Framing, lighting,
+distance, and continuous hand visibility require further adjustment.
+
+Update 2026-12-13: A second standing-angle Windows webcam clip in
+`windows_session_006/YES` passed at 83.7% coverage. The first clip in that
+session remained at 46.7%. The second framing setup is usable for additional
+YES recordings.
+
+Update 2026-12-13: Windows `windows_session_010` now contains 10 HELLO and 10
+GOOD-MORNING clips. Landmark extraction and review passed all 20 clips at the
+80% gate; GOOD-MORNING coverage was 83.5%-90.2% and HELLO coverage was
+83.7%-100.0%. This batch is ready for candidate training.
+
+Update 2026-12-13: Windows `windows_session_013/HOW-ARE-YOU` contains 10 clips;
+all passed the 80% landmark gate, ranging from 80.4% to 100.0% coverage.

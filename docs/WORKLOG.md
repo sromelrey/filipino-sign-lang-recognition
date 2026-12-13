@@ -904,3 +904,388 @@ proof that the untested Raspberry Pi 5 will meet the target performance.
   comparison with constrained speech-interface/AAC-style systems.
 - Open decision: confirm whether the final sign-language target is FSL or ASL.
 
+---
+
+## 2026-12-13 10:22 (Asia/Manila) - Remote camera preview command prepared
+
+- Confirmed that Windows `ffplay` is unavailable and VLC is installed at
+  `C:\Program Files\VideoLAN\VLC\vlc.exe`.
+- Prepared an SSH-tunneled `rpicam-vid` H.264 stream from the Pi at
+  `signuser@signpi.local`, with VLC viewing the feed locally on TCP port 8888.
+- Runtime verification is pending user execution on the connected Pi.
+- User clarified that the Pi has its own attached monitor; VLC/network viewing
+  is unnecessary. Use `rpicam-hello` remotely and render the preview on HDMI.
+- First HDMI-preview attempt did not reach the Pi: PowerShell reported that
+  `ssh` was not recognized. The next check is whether
+  `%WINDIR%\System32\OpenSSH\ssh.exe` exists before installing or repairing the
+  Windows OpenSSH Client capability.
+- User reported that the full OpenSSH client path exists (`Test-Path` returned
+  `True`). The issue is command lookup/PATH, so the next attempt uses the full
+  `ssh.exe` path and does not require installation.
+- The full-path SSH command started `rpicam-hello` continuously, but no preview
+  appeared on the Pi monitor. The indefinite process is expected from `-t 0`;
+  the preview failure indicates that the SSH session is not attached to the
+  Pi's active graphical display. Direct execution from a terminal on the Pi
+  monitor is the reliable next check.
+- Direct execution was reported to run continuously again without a usable
+  visible preview. Next step is a finite five-second verbose run so the exact
+  preview/display error can be inspected without another indefinite process.
+- The finite diagnostic was mistakenly entered in Windows PowerShell without
+  SSH, so Windows correctly reported that `rpicam-hello` was unknown. The next
+  command invokes the Pi-only program through the confirmed full `ssh.exe`
+  path and returns its diagnostic output to PowerShell.
+- The remote five-second diagnostic succeeded: approximately 30 FPS, 142
+  displayed frames, zero dropped frames, and a clean camera shutdown. This
+  confirms camera capture is healthy. The unresolved issue is attaching the
+  SSH-launched preview to the graphical session on the Pi monitor; the next
+  attempt explicitly targets the user's Wayland display.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Raspberry Pi command book created
+
+- Added `docs/RASPBERRY_PI_COMMANDS.md` with a table of contents.
+- Recorded only the PowerShell command for remotely launching a continuous
+  camera preview on the Raspberry Pi's attached monitor, as requested.
+- Updated the command-book entry after successful framing adjustment. It now
+  names the command **Live HDMI Camera Preview (Viewfinder/Framing Preview)**
+  and includes a table explaining that it is used to adjust the 1280x720 camera
+  angle and framing before recording.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Ten-sign recording status checked
+
+- Verified that the current baseline model contains three classes: `HELLO`,
+  `NO`, and `YES`.
+- Existing replay evidence shows `HELLO` and `NO` working above the 65%
+  confidence threshold; `YES` remains unstable at approximately 55-58%.
+- The other seven planned classes have no valid training data because their
+  earlier recordings were identified as random gestures rather than the
+  intended signs.
+
+### Requested next capture
+
+- User requested additional `YES` recordings to improve recognition.
+- Proposed capture: ten four-second clips under a fresh `session_004`, using
+  the existing restart-safe Raspberry Pi capture script.
+- Capture is pending confirmation that the performed `YES` variant is the
+  intended FSL or ASL variant and has been checked against an appropriate
+  reference. This prevents adding another mislabeled gesture set.
+- User confirmed the intended variant is FSL `YES`. Prepared an interactive
+  SSH command for ten new four-second clips in `signer_001/session_004`, with
+  HDMI preview targeted through the Pi's Wayland desktop. Execution evidence
+  is pending.
+- The capture attempt exited before recording because the Pi's installed copy
+  of `capture_dataset.py` rejected `--preview`; it is older than the repository
+  copy. No new clip evidence was produced. Next step: transfer the current
+  script to `/home/signuser/UCTHESIS/scripts/capture_dataset.py`, verify its
+  help output includes `--preview`, and only then retry capture.
+- The updated script transferred successfully to the Pi. After camera framing
+  was corrected with the HDMI preview, a 10-clip FSL `YES` capture run completed
+  under `signer_001/session_005`. The final output confirmed
+  `clip_020.h264` plus matching accepted metadata and reported
+  `Capture complete: 10 clip(s).`
+- Windows does not yet contain `data/raw/signer_001/session_005/YES`. Transfer
+  and pair/status verification are the next steps; landmark extraction and
+  retraining must wait for those checks.
+
+---
+
+## 2026-12-13 (Asia/Manila) - FSL YES retrained and replay-verified
+
+- Transfer verification found 20 nonempty H.264 videos and 20 matching JSON
+  files in `signer_001/session_005/YES`: 18 accepted and 2 rejected
+  (`clip_004` and `clip_010`).
+- The first ten clips were excluded because they preceded the corrected camera
+  framing. Landmark extraction completed for all 20 clips without decode
+  failures.
+- Among corrected clips 011-020, clips 013 and 015-020 passed the 80% landmark
+  coverage threshold. Clips 011, 012, and 014 were held out at 66.7%, 66.7%,
+  and 68.8% coverage.
+- Fixed `build_training_manifest.py` to recognize current
+  `status: rejected` metadata, merge multiple manifests, and deduplicate source
+  paths. This also removed one older rejected NO clip that had previously
+  entered the curated set.
+- Promoted a 33-clip manifest with class counts HELLO 7, NO 8, and YES 18.
+  The previous active model and metrics were preserved under
+  `baseline_before_yes_session005*` before retraining.
+- Held-out corrected YES clip-level predictions were 97.5%, 93.0%, and 96.5%.
+  HELLO and NO regression predictions were correct at 88% and 83%.
+- A 30-of-30 live warm-up prevented classification whenever even one frame
+  missed hand detection. Verified a 25-of-30 rule across YES, HELLO, and NO,
+  then applied it to both replay and live-camera scripts. Default replay of
+  corrected YES `clip_020` was stable from 92.5% to 99% confidence.
+- Python syntax checks passed for the modified curation, replay, and live-camera
+  scripts. These are one-signer prototype results, not generalization evidence.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Revised ten-class FSL vocabulary implemented
+
+- Replaced the seven untrained legacy targets while retaining the three trained
+  classes. The current ordered vocabulary is GOOD-MORNING, GOOD-AFTERNOON,
+  GOOD-EVENING, HELLO, YES, NO, HOW-ARE-YOU, NICE-TO-MEET-YOU, IM-FINE, and
+  THANK-YOU.
+- Updated the Raspberry Pi capture menu, dataset auditor, clip prediction
+  outputs, live-app bilingual mappings, project memory, and Pi command book.
+- Added command-book entries for transferring the updated capture app and
+  launching labeled capture with the revised menu.
+- Python syntax, exact menu order, label-set equality, bilingual mapping keys,
+  and Markdown whitespace checks passed.
+- The active model still recognizes only HELLO, YES, and NO. The seven new
+  classes require validated recordings, preprocessing, and retraining. The Pi
+  copy of the capture app remains pending user transfer.
+
+### Capture-duration revision
+
+- Increased Raspberry Pi and Windows capture defaults from four to six seconds
+  for multi-part phrases such as GOOD-MORNING, GOOD-AFTERNOON, and GOOD-EVENING.
+- Updated the Pi command book and script instructions to use six-second clips.
+- Kept the verified three-class live-recognition window at 25 valid frames in a
+  30-frame buffer. The current baseline averages landmarks and cannot represent
+  movement order; the seven new phrase classes require a temporal sequence
+  model before their live recognition duration can be finalized.
+- Python syntax/import checks and Markdown whitespace checks passed.
+
+---
+
+## 2026-12-13 (Asia/Manila) - GOOD-MORNING three-clip pilot evaluated
+
+- Recorded and transferred three accepted six-second GOOD-MORNING clips under
+  `signer_001/session_006`; all videos were nonempty and had matching metadata.
+- Landmark extraction completed without decode failures. Coverage was 90.4%,
+  84.7%, and 84.9%, so all three passed the 80% detection gate.
+- Built an isolated four-class pilot using clips 001-002 while holding out clip
+  003. The held-out clip was misclassified as HELLO at 68.5% confidence.
+- Did not promote the pilot model; the verified HELLO/YES/NO active model is
+  unchanged. More varied GOOD-MORNING recordings and temporal sequence modeling
+  are required before Windows live-app testing is meaningful.
+
+### Ten-clip extension and temporal pilot
+
+- Transferred ten accepted, nonempty six-second clips from session 007 with
+  complete metadata pairs. Five passed the 80% coverage gate; five at 63-77.8%
+  were excluded.
+- The updated averaged candidate predicted two held-out clips as GOOD-MORNING
+  at 67.5% and 79.5%, but misclassified the third as HELLO at 49.5%.
+- Added isolated temporal features using 30 resampled ordered steps and
+  frame-to-frame motion, plus a temporal candidate trainer and compatible
+  prediction/live-app paths.
+- The temporal candidate correctly labeled all three held-out clips as
+  GOOD-MORNING at 49.0%, 39.2%, and 51.5%. Replay still alternated with HELLO
+  and peaked at 58.8%, so the candidate remains experimental and was not
+  promoted over the active three-class model.
+- Windows syntax checks passed. The next evidence needed is a restricted live
+  Windows test at a deliberately lowered threshold, followed by more data.
+
+---
+
+## 2026-12-13 (Asia/Manila) - General recording command documented
+
+- Simplified `docs/RASPBERRY_PI_COMMANDS.md` to keep one general recording
+  command for the full ten-class FSL menu.
+- Removed sign-specific Good Afternoon and Good Evening command entries.
+- Kept six-second capture, HDMI preview, ten clips per batch, and guidance to
+  choose the sign number from the menu and use a fresh session ID per batch.
+
+---
+
+## 2026-12-13 (Asia/Manila) - New-batch registration commands documented
+
+- Added a general `Register a New Recording Batch` section to the Raspberry Pi
+  command book for `session_010`.
+- The section includes PowerShell commands to create the Windows destination,
+  transfer the Pi videos and metadata, audit the batch, extract landmarks, and
+  report hand-detection coverage.
+- The user reported that two new FSL signs were recorded. Transfer and quality
+  evidence are still pending.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Partial-batch audit clarified
+
+- The `session_010` audit found 20 videos and 20 metadata files, with 10
+  `GOOD-AFTERNOON` and 10 `GOOD-EVENING` clips.
+- The audit reported missing labels because it was checking a two-class batch
+  against the full ten-class vocabulary. No files were missing or malformed.
+- Added `--allow-missing-labels` to `scripts/audit_dataset.py` and documented
+  the option for partial recording batches. The session audit now passes.
+
+### Session 010 quality result
+
+- Landmark extraction completed for all 20 transferred clips.
+- Coverage review found 1/20 clips at or above 80%. The remaining 19 clips
+  ranged from 49.3% to 78.4% and should be retaken after correcting framing and
+  hand visibility.
+- No model training or live-app promotion was performed from this batch.
+
+### Session 011 quality result
+
+- Transfer verification found 10 nonempty GOOD-MORNING videos and 10 matching
+  metadata files.
+- Landmark extraction completed for all 10 clips.
+- Only 2/10 clips passed the 80% gate at 84.9% and 94.7%. The other eight
+  ranged from 31.1% to 74.0% and were excluded from training.
+- The production model was not changed.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Session 012 retake completed
+
+- User completed ten accepted six-second GOOD-MORNING recordings in
+  `signer_001/session_012`, ending at `clip_010`.
+- Added transfer, partial-batch audit, extraction, and coverage commands for
+  session 012 to the Raspberry Pi command book.
+- Defined the quality evidence needed before training. The audit must report
+  `AUDIT PASSED`, and landmark summaries must show `OK` at 80% or higher.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Command book generalized
+
+- Reworked the Raspberry Pi command book table of contents to describe reusable
+  command purposes instead of individual sign batches.
+- Replaced the session-specific registration section with a variable-based
+  workflow that accepts any session ID and covers transfer, audit, extraction,
+  and landmark-quality reporting.
+
+### Session 012 quality result
+
+- Landmark extraction completed for all 10 GOOD-MORNING clips.
+- Only `clip_006` passed the 80% gate at 91.8%. The other nine ranged from
+  50.0% to 78.1%.
+- The batch is not ready for training or Windows production testing.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Recording guidelines expanded
+
+- Added table-of-contents entries and reusable guidelines for retaking a failed
+  sign batch with 10 new clips in a fresh session.
+- Added a new-signer workflow using an anonymous signer ID, all 10 FSL signs,
+  and 10 clips per sign for 100 clips total.
+- Generalized recording and registration commands to use signer and session
+  variables.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Windows webcam capture expanded
+
+- Expanded `scripts/capture_windows.py` from three labels to the revised 10-sign
+  FSL menu.
+- Added a command-book entry for recording six-second Windows webcam MP4 clips
+  when Pi-camera landmark coverage is poor.
+- Windows capture script syntax checks passed.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Windows webcam GOOD-MORNING comparison
+
+- Captured 10 six-second Windows webcam MP4 clips in
+  `windows_session_004/GOOD-MORNING`, all with matching metadata and nonempty
+  video files.
+- Landmark extraction completed. Only `clip_003` passed the 80% gate at 80.4%.
+  The other nine ranged from 38.0% to 50.5%.
+- The low coverage occurs with both Pi and Windows cameras. Framing, lighting,
+  and hand visibility need correction before model training.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Full-sensor Pi preview added
+
+- Added a 1640x1232 4:3 IMX219 preview command to the Raspberry Pi command
+  book. This provides a wider framing reference than the cropped 1280x720
+  preview when adjusting camera position.
+
+### Preview and recording resolution aligned
+
+- Confirmed that the preview and recordings differed because capture defaulted
+  to 1280x720 while the full-sensor preview used 1640x1232.
+- Added explicit `--width` and `--height` options to the Pi capture app.
+- Updated the general recording workflow to use 1640x1232 and landmark
+  extraction to use matching dimensions. Python syntax and diff checks passed.
+
+### Session 014 quality result
+
+- Landmark extraction completed at the matching 1640x1232 dimensions.
+- `clip_002` passed at 96.7% and `clip_005` passed at 90.2%.
+- The remaining eight clips ranged from 62.9% to 77.0% and remain excluded
+  from training.
+
+### Session 015 controlled YES result
+
+- One 1640x1232 YES clip was transferred and extracted successfully.
+- Coverage was 69.5%, below the 80% gate. The simple-sign control also failed
+  the gate, confirming that resolution alone is insufficient.
+
+### Windows standing-angle comparison
+
+- The second clip in `windows_session_006/YES` passed the landmark gate at
+  83.7%. The first clip remained at 46.7%.
+- The second standing-angle setup is suitable for collecting additional YES
+  clips.
+
+### Final-pose capture guidance
+
+- User identified that successful clips kept the hands in position after the
+  sign finished. Added guidance to perform each sign once and hold the final
+  hand position until recording ends, for both Pi and Windows capture.
+
+### Windows live-app reset key fix
+
+- Fixed `scripts/live_camera.py` so both lowercase `r` and uppercase `R` reset
+  the paused recognition state. Syntax and diff checks passed.
+
+### Windows framing-check UI added
+
+- Added `scripts/framing_check.py` for a live Windows webcam view with hand
+  bounding boxes, an in-frame ratio, and `FRAMING GOOD` or `ADJUST CAMERA`
+  status.
+- Added the command-book entry and usage instructions.
+- Python syntax and help checks passed.
+
+---
+
+## 2026-12-13 (Asia/Manila) - Final recording vocabulary set
+
+- Finalized 11 classes for the demo dataset: HELLO, GOOD-MORNING, YES, NO,
+  HOW-ARE-YOU, NICE-TO-MEET-YOU, THANK-YOU, IM-GOOD, K, E, and N.
+- Updated Pi capture, Windows capture, auditing, prediction outputs, project
+  memory, and command-book counts to use 11 classes.
+- The collection target is 10 clips per class, or 110 clips total.
+- Python syntax, exact Pi/Windows label order, and diff checks passed.
+
+## 2026-12-13 (Asia/Manila) - Windows session 010 quality check
+
+- Verified `windows_session_010` contains 20 clips: 10 HELLO and 10
+  GOOD-MORNING, with matching metadata files.
+- Landmark summary passed all 20 clips at the 80% review threshold. GOOD-MORNING
+  coverage ranged from 83.5% to 90.2%; HELLO ranged from 83.7% to 100.0%.
+- This batch is suitable for the next training/candidate-model step.
+
+## 2026-12-13 (Asia/Manila) - Windows HOW-ARE-YOU quality check
+
+- Verified 10 clips in `windows_session_013/HOW-ARE-YOU`.
+- All 10 passed the 80% landmark review threshold, ranging from 80.4% to
+  100.0% coverage.
+
+## 2026-12-14 (Asia/Manila) - IM-GOOD removed from active vocabulary
+
+- User approved removing IM-GOOD from the demo vocabulary.
+- Updated Windows/Pi capture labels, prediction mapping, project memory, and
+  command-book guidance from 11 classes to 10 classes (100 clips per signer).
+- Added the four-line `--scenario-demo` overlay to the Windows live camera app
+  for the planned P1/P2 demonstration conversation.
+- Added `--sentence-mode` to accumulate recognized labels in order, display
+  bilingual sentence text, and clear the sentence with `C`; syntax/help checks
+  passed.
+- Built `data/landmarks/windows_training_manifest.json` from all Windows
+  landmark sessions: 308 clips passed the 80% gate. Trained
+  `models/windows_temporal_candidate.joblib` across the recorded classes with
+  100% training-set accuracy; this is a candidate only until held-out replay
+  and regression checks pass.
+- Added live-camera `--auto-advance` and `--advance-delay` so sentence mode can
+  move to the next sign after hands leave the frame, without pressing `R`.
+- Changed sentence mode speech to explicit `T` confirmation; pauses now only
+  advance to the next sign, preventing speech after the first sign.

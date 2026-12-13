@@ -17,15 +17,15 @@ from pathlib import Path
 
 LABELS = (
     "HELLO",
-    "THANK-YOU",
+    "GOOD-MORNING",
     "YES",
     "NO",
-    "HELP",
-    "EAT",
-    "WATER",
-    "TOILET",
-    "GOOD",
-    "BAD",
+    "HOW-ARE-YOU",
+    "NICE-TO-MEET-YOU",
+    "THANK-YOU",
+    "K",
+    "E",
+    "N",
 )
 
 
@@ -69,16 +69,16 @@ def positive_int(prompt: str, default: int) -> int:
         print("Please enter a positive whole number.")
 
 
-def run_capture(video_path: Path, duration: int, preview: bool) -> None:
+def run_capture(video_path: Path, duration: int, preview: bool, width: int, height: int) -> None:
     command = [
         "rpicam-vid",
         "--qt-preview" if preview else "--nopreview",
         "--timeout",
         str(duration * 1000),
         "--width",
-        "1280",
+        str(width),
         "--height",
-        "720",
+        str(height),
         "--framerate",
         "30",
         "--codec",
@@ -106,8 +106,10 @@ def main() -> int:
     parser.add_argument("--data-root", type=Path, default=Path("data/raw"))
     parser.add_argument("--signer-id", default="signer_001")
     parser.add_argument("--session-id", default="session_001")
-    parser.add_argument("--duration", type=int, default=4)
+    parser.add_argument("--duration", type=int, default=6)
     parser.add_argument("--count", type=int, default=0, help="0 means keep recording")
+    parser.add_argument("--width", type=int, default=1280)
+    parser.add_argument("--height", type=int, default=720)
     parser.add_argument(
         "--preview",
         action="store_true",
@@ -123,7 +125,9 @@ def main() -> int:
     print("SignPi labeled capture")
     print("Use anonymous IDs only. Press Ctrl+C to stop safely.")
     print(f"Data root: {args.data_root.resolve()}")
-    print(f"Duration: {args.duration} seconds | Resolution: 1280x720 | FPS: 30")
+    if args.width <= 0 or args.height <= 0:
+        parser.error("--width and --height must be positive")
+    print(f"Duration: {args.duration} seconds | Resolution: {args.width}x{args.height} | FPS: 30")
 
     captured = 0
     try:
@@ -144,7 +148,7 @@ def main() -> int:
 
             started_at = datetime.now(timezone.utc).isoformat()
             try:
-                run_capture(video_path, args.duration, args.preview)
+                run_capture(video_path, args.duration, args.preview, args.width, args.height)
             except RuntimeError as error:
                 print(f"ERROR: {error}", file=sys.stderr)
                 return 1
@@ -166,7 +170,7 @@ def main() -> int:
                 "capture_finished_utc": finished_at,
                 "duration_seconds_requested": args.duration,
                 "fps": 30,
-                "resolution": [1280, 720],
+                "resolution": [args.width, args.height],
                 "codec": "h264",
                 "video_file": video_path.name,
                 "status": "accepted" if accepted else "rejected",

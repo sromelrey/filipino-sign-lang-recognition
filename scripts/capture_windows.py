@@ -11,7 +11,18 @@ from pathlib import Path
 
 import cv2
 
-SIGNS = {"1": "HELLO", "2": "YES", "3": "NO"}
+SIGNS = {
+    "1": "HELLO",
+    "2": "GOOD-MORNING",
+    "3": "YES",
+    "4": "NO",
+    "5": "HOW-ARE-YOU",
+    "6": "NICE-TO-MEET-YOU",
+    "7": "THANK-YOU",
+    "8": "K",
+    "9": "E",
+    "10": "N",
+}
 
 
 def main() -> int:
@@ -21,7 +32,7 @@ def main() -> int:
     parser.add_argument("--session-id", default="windows_session_001")
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--camera", type=int, default=0)
-    parser.add_argument("--duration", type=float, default=4.0)
+    parser.add_argument("--duration", type=float, default=6.0)
     parser.add_argument("--fps", type=int, default=30)
     args = parser.parse_args()
     capture = cv2.VideoCapture(args.camera, cv2.CAP_DSHOW)
@@ -32,7 +43,9 @@ def main() -> int:
     width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
     for _ in range(args.count):
-        print("Choose sign: 1 HELLO, 2 YES, 3 NO, or q to quit")
+        print("Choose sign: 1 HELLO, 2 GOOD-MORNING, 3 YES, 4 NO,")
+        print("5 HOW-ARE-YOU, 6 NICE-TO-MEET-YOU, 7 THANK-YOU,")
+        print("8 K, 9 E, 10 N, or q to quit")
         choice = input("Sign number: ").strip().lower()
         if choice == "q":
             break

@@ -14,8 +14,16 @@ import joblib
 import mediapipe as mp
 import numpy as np
 
+from temporal_features import temporal_sequence_features
+
 OUTPUTS = {
-    "HELLO": ("Hello", "Kumusta"), "YES": ("Yes", "Oo"), "NO": ("No", "Hindi"),
+    "HELLO": ("Hi/Hello", "Kumusta"),
+    "GOOD-MORNING": ("Good morning", "Magandang umaga"),
+    "YES": ("Yes", "Oo"), "NO": ("No", "Hindi"),
+    "HOW-ARE-YOU": ("How are you?", "Kumusta ka?"),
+    "NICE-TO-MEET-YOU": ("Nice to meet you", "Ikinagagalak kong makilala ka"),
+    "THANK-YOU": ("Thank you", "Salamat"),
+    "K": ("K", "K"), "E": ("E", "E"), "N": ("N", "N"),
 }
 
 
@@ -44,11 +52,14 @@ def main() -> int:
     parser.add_argument("video", type=Path)
     parser.add_argument("--model", type=Path, default=Path("models/baseline.joblib"))
     parser.add_argument("--buffer", type=int, default=30)
-    parser.add_argument("--min-valid", type=int, default=30)
+    parser.add_argument("--min-valid", type=int, default=25)
     parser.add_argument("--threshold", type=float, default=0.65)
     parser.add_argument("--speak", action="store_true")
     args = parser.parse_args()
+    if args.buffer <= 0 or args.min_valid <= 0 or args.min_valid > args.buffer:
+        parser.error("--min-valid must be positive and no greater than --buffer")
     model = joblib.load(args.model)
+    temporal_steps = getattr(model, "temporal_steps_", None)
     capture = cv2.VideoCapture(str(args.video))
     if not capture.isOpened():
         raise SystemExit(f"Could not open video: {args.video}")
@@ -73,7 +84,12 @@ def main() -> int:
             buffer.append(vector if np.any(vector) else None)
             valid = [item for item in buffer if item is not None]
             if len(valid) >= args.min_valid:
-                features = np.mean(np.vstack(valid), axis=0).reshape(1, -1)
+                if temporal_steps is None:
+                    features = np.mean(np.vstack(valid), axis=0).reshape(1, -1)
+                else:
+                    features = temporal_sequence_features(
+                        valid, temporal_steps
+                    ).reshape(1, -1)
                 label = str(model.predict(features)[0])
                 probabilities = model.predict_proba(features)[0]
                 confidence = float(probabilities[list(model.classes_).index(label)])

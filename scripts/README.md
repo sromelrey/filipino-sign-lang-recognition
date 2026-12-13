@@ -22,7 +22,7 @@ python3 scripts/capture_dataset.py --signer-id signer_001 --session-id session_0
 The preview is intended for a local HDMI/desktop session. It may not appear in
 an SSH-only session without display forwarding.
 
-The first test records two four-second clips. Choose a label, enter the
+The first test records two six-second clips. Choose a label, enter the
 repetition number, wait for the countdown, and perform the sign. Accept or
 reject each clip. Press `q` at the label prompt or `Ctrl+C` between recordings
 to stop without deleting existing data.

@@ -1,0 +1,14 @@
+# CHAPTER III
+## HARDWARE AND SOFTWARE DESIGN
+
+This project’s hardware and software design combines a Raspberry Pi Zero W camera endpoint with a Windows laptop processing application. The prototype supports Filipino Sign Language (FSL) recognition and speech-to-text interaction. The Raspberry Pi captures the signer’s video, while the Windows laptop performs landmark extraction, sign classification, display, and optional offline text-to-speech.
+
+For the hardware, the Raspberry Pi Camera Module v2 captures the FSL hand gestures. The Pi Zero W is used as a compact and affordable camera endpoint and sends the captured video or frames over the local network. The Windows laptop provides the processing resources needed for the current prototype. It displays the recognized English and Filipino text and plays translated audio through its built-in speaker. The USB microphone is used for spoken input when the speech-to-text function is enabled.
+
+The planned portable version may later integrate a microphone, amplifier, speaker, LCD display, and battery power system directly with a stronger Raspberry Pi platform. These components are not part of the current validated laptop-based prototype. A Raspberry Pi 5 or comparable edge computer is a future target for standalone processing; the present Pi Zero W is not claimed to run the complete recognition pipeline independently.
+
+In the sign-to-speech pathway, the camera captures an FSL performance. OpenCV reads the video frames, and MediaPipe detects hand landmarks. The landmark sequence is converted into temporal features and classified by a Random Forest model. A confidence and prediction-margin gate rejects uncertain results. Accepted signs are displayed as English and Filipino text and can be spoken using local text-to-speech. In sentence mode, accepted signs are accumulated in order; the user can press **T** to speak the completed sentence, **R** to reset, and **C** to clear the sentence.
+
+In the speech-to-text pathway, the laptop microphone captures spoken input. The audio is processed by the local Whisper-based speech-to-text script, and the transcription is displayed in the application. The prototype is designed to work without a required internet connection or Google Speech API.
+
+The software is implemented in Python. OpenCV handles camera capture and display, MediaPipe provides hand-landmark detection, NumPy stores and transforms landmark data, scikit-learn supplies the Random Forest classifier, and Joblib saves and loads trained models. The Windows application integrates these components into the live recognition interface. The current architecture separates capture from processing so that the limited Raspberry Pi Zero W can remain small and portable while the laptop performs the computationally intensive operations.

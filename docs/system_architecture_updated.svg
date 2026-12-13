@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172033} .title{font-size:30px;font-weight:700}
+    .head{font-size:22px;font-weight:700}.box{fill:#f4f7fa;stroke:#52657a;stroke-width:2;rx:12}
+    .accent{fill:#e4e0ff;stroke:#5d4fb3;stroke-width:2}.note{font-size:17px}.small{font-size:15px}
+    .arrow{stroke:#52657a;stroke-width:3;fill:none;marker-end:url(#a)}
+  </style>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#52657a"/></marker></defs>
+  <rect width="1400" height="900" fill="#fff"/>
+  <text x="700" y="45" text-anchor="middle" class="title">SignPi FSL Recognition Prototype</text>
+  <rect x="55" y="80" width="380" height="170" class="box"/>
+  <text x="245" y="115" text-anchor="middle" class="head">Raspberry Pi Zero W</text>
+  <text x="80" y="150" class="note">• IMX219 camera captures video</text><text x="80" y="180" class="note">• Sends frames/clips over local network</text><text x="80" y="210" class="note">• Camera endpoint; no heavy AI inference</text>
+  <rect x="510" y="80" width="380" height="170" class="box"/>
+  <text x="700" y="115" text-anchor="middle" class="head">Windows Laptop</text>
+  <text x="535" y="150" class="note">• OpenCV receives camera frames</text><text x="535" y="180" class="note">• MediaPipe detects hand landmarks</text><text x="535" y="210" class="note">• Temporal Random Forest classifies signs</text>
+  <rect x="965" y="80" width="380" height="170" class="box"/>
+  <text x="1155" y="115" text-anchor="middle" class="head">Offline Speech Layer</text>
+  <text x="990" y="150" class="note">• Confidence and margin gate</text><text x="990" y="180" class="note">• English/Filipino text display</text><text x="990" y="210" class="note">• Optional local text-to-speech</text>
+  <path d="M435 165 H505" class="arrow"/><path d="M890 165 H960" class="arrow"/>
+  <rect x="170" y="330" width="1060" height="120" class="accent"/>
+  <text x="700" y="370" text-anchor="middle" class="head">Recognition loop</text>
+  <text x="700" y="405" text-anchor="middle" class="note">Capture → landmarks → temporal features → sign prediction → confidence gate</text>
+  <path d="M700 255 V325" class="arrow"/>
+  <rect x="170" y="520" width="300" height="130" class="box"/><text x="320" y="560" text-anchor="middle" class="head">Single-sign mode</text><text x="195" y="595" class="note">Recognize one sign</text><text x="195" y="625" class="note">Press R for next sign</text>
+  <rect x="550" y="520" width="300" height="130" class="box"/><text x="700" y="560" text-anchor="middle" class="head">Sentence mode</text><text x="575" y="595" class="note">Accumulate signs in order</text><text x="575" y="625" class="note">T speaks; C clears; auto-advance optional</text>
+  <rect x="930" y="520" width="300" height="130" class="box"/><text x="1080" y="560" text-anchor="middle" class="head">Uncertain result</text><text x="955" y="595" class="note">Low confidence or small margin</text><text x="955" y="625" class="note">Show UNCERTAIN; retry sign</text>
+  <path d="M700 450 V515" class="arrow"/><path d="M700 450 H320 V515" class="arrow"/><path d="M700 450 H1080 V515" class="arrow"/>
+  <rect x="170" y="735" width="1060" height="95" fill="#eef4f8" stroke="#52657a" stroke-width="2" rx="12"/>
+  <text x="700" y="775" text-anchor="middle" class="head">Why split the system?</text><text x="700" y="805" text-anchor="middle" class="note">The Pi Zero is affordable and portable; the laptop supplies the memory and processing needed for reliable recognition.</text>
+</svg>

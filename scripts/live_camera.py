@@ -216,7 +216,7 @@ def main() -> int:
                 spoken_sequence_len = len(recognized_sequence)
                 speech_text = "Sentence spoken"
                 continue
-            if key in (ord("s"), ord("S")):
+            if key in (ord("s"), ord("S")) and args.speak:
                 if speech_process is None:
                     speech_process = subprocess.Popen(
                         [str(args.whisper_python), str(args.speech_script), "--model", "tiny.en"],
